@@ -340,6 +340,7 @@ $('code').replaceWith(function(){
 })
 
 var v = ""
+var previousType = 0
 
 $('article div div section').find('*:not(div)').each(function(i, i2){
 
@@ -347,18 +348,34 @@ $('article div div section').find('*:not(div)').each(function(i, i2){
 
         if ( $(this).parent('pre').length==1 ){
             
-            v += "~~~\n"+ $(this).text() +"\n~~~\n\n"
+            if (previousType == 1){
+                
+                v= v.substring(0, v.length -5) + $(this).text() +"\n~~~\n\n"
+            } else {
+                
+                v += "~~~\n"+ $(this).text() +"\n~~~\n\n"
+                previousType = 1
+            }
         } else if ( $(this).is('h1, h2, h3, h4, h5, h6') ) {
             
             var hWrap = new Array(parseInt(  $(this).prop('nodeName').substring(1,2) ) + 1).join('#') +" ";
 
             v += hWrap+ $(this).text() +"\n\n"
+            previousType = 2
         } else if ( $(this).parent('blockquote').length==1 ){
             
-            v += "> "+ $(this).text() +"\n> \n"
+            if (previousType == 3){
+                
+                v = v.substring(0, v.length -1) +">\n> "+ $(this).text() +"\n\n"
+            } else {
+                
+                v += "> "+ $(this).text() +"\n\n"
+                previousType = 3
+            }
         } else {
             
             v += $(this).text() +"\n\n"
+            previousType = 4
         }
     }
 })
