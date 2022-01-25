@@ -1248,6 +1248,13 @@ zip -r -s 1g output.zip ...
 ~~~
 
 
+## Linux: file size
+
+~~~
+du -hs $(ls -A)
+~~~
+
+
 ## Linux: screen
 
 新建
