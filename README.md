@@ -320,7 +320,31 @@ print(json.dumps(result, indent=4, ensure_ascii=False))
 打开扩展程序页面，选中右上方开发人员模式复选框，点击载入正在开发的扩展程序，选中刚刚解压出来的文件夹。
 
 
-## Craw: betterprogramming.pub : Markdown
+## Crawl: NeteaseMusic: title
+
+在控制台中键入
+
+	var importJs=document.createElement('script')
+	importJs.setAttribute("type","text/javascript")
+	importJs.setAttribute("src", 'http://ajax.microsoft.com/ajax/jquery/jquery-1.4.min.js')
+	document.getElementsByTagName("head")[0].appendChild(importJs)
+	console.log("如果遇到错误，可能是jQuery尚未加载完成；如果复制的结果为空，请先在检查元素中点击一下歌曲名（刷新页面后点击一次即可）。请重新执行该脚本");
+	var v=[];
+	var name="";
+	var author="";
+	$("b").each(function(i, i2){
+		name= $(this).attr("title")
+		author= $(this).parents("td").next().next().children("div").attr("title")
+		v.push(name+" "+author);
+		});
+	var v2 = v.join("\n");
+	console.log(v2)
+	console.log("以上内容将被复制到剪贴板")
+	$('<textarea>').val(v2).appendTo('body').select();
+	document.execCommand('copy');
+
+
+## Crawl: betterprogramming.pub : Markdown
 
 <https://betterprogramming.pub>
 
@@ -411,28 +435,103 @@ console.save(v, '1.md')
 ~~~
 
 
-## Crawl: NeteaseMusic: title
+## Crawl: cnki yearbook
 
-在控制台中键入
+<https://data.cnki.net/area/yearbook/Single/N2022010155?z=D09>
 
-	var importJs=document.createElement('script')
-	importJs.setAttribute("type","text/javascript")
-	importJs.setAttribute("src", 'http://ajax.microsoft.com/ajax/jquery/jquery-1.4.min.js')
-	document.getElementsByTagName("head")[0].appendChild(importJs)
-	console.log("如果遇到错误，可能是jQuery尚未加载完成；如果复制的结果为空，请先在检查元素中点击一下歌曲名（刷新页面后点击一次即可）。请重新执行该脚本");
-	var v=[];
-	var name="";
-	var author="";
-	$("b").each(function(i, i2){
-		name= $(this).attr("title")
-		author= $(this).parents("td").next().next().children("div").attr("title")
-		v.push(name+" "+author);
-		});
-	var v2 = v.join("\n");
-	console.log(v2)
-	console.log("以上内容将被复制到剪贴板")
-	$('<textarea>').val(v2).appendTo('body').select();
-	document.execCommand('copy');
+js:
+~~~
+var v0 = {}
+var v0_array = []
+
+function f3(a){
+    // 先翻页再拉取数据
+    Pagination('16', a, a+1,'number')
+    setTimeout(f2(a) , 1000)
+}
+
+function f2(a){
+    $(".model_a").each(function(i1, i2){
+        // 拉取中文名
+        v0[$(this).attr("data-filename")] = $(this).children("span").text()
+        });
+}
+
+function f1(){
+    // 先拉取数据
+    $(".model_a").each(function(i1, i2){
+        v0[$(this).attr("data-filename")] = $(this).children("span").text()
+        });
+
+    for (var i = 1; i <= 16; i++){
+        setTimeout("f3("+ i +")" , i*2000)
+    }
+}
+
+
+// 开始拉取数据   {"N2022010155000007":"1-1-1 医疗卫生机构数", ...
+f1()
+
+
+// 查看拉取的数量
+Object.keys(v0).length
+
+
+// 将JSON的键导入数组
+Object.entries(v0).forEach(([k, v]) => {
+    if (v !=""){
+        v0_array.push(k)
+    }
+})
+
+
+function downloadFile(a) {
+    const link = document.createElement("a");
+    link.style.display = "none";
+    link.href = "https://data.cnki.net/download/excel?filecode=" + a;
+    link.download = v0[a]+ ".xls";
+  
+    document.body.appendChild(link);
+    link.click();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(link.href);
+      link.parentNode.removeChild(link);
+    }, 0);
+  }
+
+
+// 一部分一部分地下载，共302条
+for (var i = 278; i < v0_array.length; i++){
+    setTimeout("downloadFile('"+ v0_array[i] +"')", (i-277)*1000)
+}
+
+
+// 存入 localStorage 和取出
+localStorage.setItem('v0', JSON.stringify(v0))
+localStorage.setItem('v0_array', JSON.stringify(v0_array))
+
+
+v0 = JSON.parse(localStorage.getItem('v0'))
+v0_array = JSON.parse(localStorage.getItem('v0_array'))
+
+
+// v0_array.indexOf("N2022010155000323")
+~~~
+
+python:
+~~~
+import os
+v = { ... }
+for i in os.listdir("a"):
+    v1 = i.split(".")[0][-17:]
+    
+    try:
+        os.rename(os.path.join("a", i), v[v1].replace('/','、')+".xls")
+    except:
+        print(v[v1])
+        pass
+~~~
 
 
 ## Crawl: 中科院分区表
@@ -1733,6 +1832,12 @@ VMware Workstation Pro 16 许可证密钥，批量永久激活:
 ## Wget
 
 	screen wget -r https://mirrors.sirung.com/source/fuchsia/ -c -np -T 5 -t 0
+
+
+## Windows: APFS
+
+<https://www.diskinternals.com/thanks/?utm_source=exefile&utm_medium=linux_reader&utm_campaign=install&dd=https%3A%2F%2Feu.diskinternals.com%2Fdownload%2FLinux_Reader.exe
+>
 
 
 ## Windows: Microsoft Visual C++ Build Tools下载
