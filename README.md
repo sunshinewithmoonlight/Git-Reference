@@ -255,6 +255,13 @@ termux::
 	pkg install vim python git
 
 
+## Android: Twrp: boot.img 备份
+
+~~~
+dd if=/dev/block/bootdevice/by-name/boot of=/sdcard/boot.img
+~~~
+
+
 ## Android: Wifi: low latency
 
 	sudo cmd wifi force-low-latency-mode enabled
@@ -1927,3 +1934,12 @@ rm ~/id_rsa.pub
 ## 在线工具: 解压
 
 <https://extract.me/>
+
+
+## 大学习: 跳过视频
+
+执行两遍：
+
+~~~
+player.play({vid:'k3326hehdb0'})
+~~~
