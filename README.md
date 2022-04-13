@@ -692,6 +692,16 @@ p.then( v => {
 ~~~
 
 
+## Ffmpeg: compress
+
+~~~
+import os
+
+for i in os.listdir():
+    os.system('ffmpeg -y -i "%s" -vcodec h264 -acodec aac  "/Users/shine/Desktop/%s"' %(i, i))
+~~~
+
+
 ## Ffmpeg: cut
 
 	ffmpeg -ss 00:01:00 -i ...mp4 -o 00:02:00 -c copy o.mp4
