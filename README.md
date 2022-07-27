@@ -1302,7 +1302,7 @@ gpm必须使用多个参数启动，参数在/etc/conf.d/gpm文件中指定。
 	~/.local/bin/proxyman unset
 
 
-## Linux: Arch: set autorun
+## Linux: Arch: run on start
 
 	su
 	cd /etc/systemd/system
@@ -1867,6 +1867,15 @@ VMware Workstation Pro 16 许可证密钥，批量永久激活:
 参考:   
 <https://blog.csdn.net/bbhdeal/article/details/81144783>
 <https://devblogs.microsoft.com/python/unable-to-find-vcvarsall-bat/>
+
+
+## Windows: Samba提示密码不正确
+
+- secpol.msc -> “本地策略” –> “安全选项” -> 网络安全:LAN管理器身份验证级别，随便设置一个，确定
+
+- regedit -> \HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\LSA -> 删除 LMCompatibilityLevel 键
+
+- 重新连接
 
 
 ## Windows: host
