@@ -1553,8 +1553,7 @@ npm config set registry https://registry.npm.taobao.org/
 
 ## Nodejs: npm: vite: initialze
 
-	npm init @vitejs/app
-	npm install --save @vitejs/create-app
+	npm create vite@latest
 	npm install --save vue-router@4
 	npm install
 	npm run dev
