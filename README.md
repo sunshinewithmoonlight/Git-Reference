@@ -1579,6 +1579,11 @@ npm config set registry https://registry.npm.taobao.org/
 	export PATH="$PATH:/...
 
 
+## Pandoc: md to docx
+
+	pandoc -o o.docx -f markdown -t docx i.md
+
+
 ## Python: MongoDB
  
 	from pymongo import MongoClient
