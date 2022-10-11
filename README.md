@@ -1562,7 +1562,7 @@ npm config set registry https://registry.npm.taobao.org/
 ## Nodejs: cjs -> exe
 
 ~~~
-npm i ncc pkg -g
+npm i @vercel/ncc pkg -g
 ncc build ...cjs -o exePkg
 cd exePkg
 pkg .\index.cjs -t node16-win-x64
