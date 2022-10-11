@@ -1559,6 +1559,16 @@ npm config set registry https://registry.npm.taobao.org/
 	npm run dev
 
 
+## Nodejs: cjs -> exe
+
+~~~
+npm i ncc pkg -g
+ncc build ...cjs -o exePkg
+cd exePkg
+pkg .\index.cjs -t node16-win-x64
+~~~
+
+
 ## Office365
 
 <https://www.ruanfun.com/>
