@@ -692,6 +692,13 @@ p.then( v => {
 ~~~
 
 
+## Ffmpeg: 抽帧
+
+~~~
+ffmpeg -i file.mpg -r 1/1 $filename%03d.bmp
+~~~
+
+
 ## Ffmpeg: compress
 
 ~~~
@@ -707,7 +714,7 @@ for i in os.listdir():
 	ffmpeg -ss 00:01:00 -i ...mp4 -o 00:02:00 -c copy o.mp4
 
 
-## Ffmpeg: m3u8
+## Ffmpeg: 下载m3u8
 
 	ffmpeg -i https...m3u8 -c copy -bsf:a aac_adtstoasc o.mp4
 
