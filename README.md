@@ -1906,9 +1906,12 @@ VMware Workstation Pro 16 许可证密钥，批量永久激活:
 	ipconfig /flushdns
 
 
-## Windows: powercfg
+# Windows: Onedrive在文件资源管理器关闭侧栏
 
-卓越性能
+	regedit:: 计算机\HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6} :: System.IsPinnedToNameSpaceTree => 0
+
+
+## Windows: powercfg 卓越性能
 
 	powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
 
