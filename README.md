@@ -692,13 +692,6 @@ p.then( v => {
 ~~~
 
 
-## Ffmpeg: 抽帧
-
-~~~
-ffmpeg -i file.mpg -r 1/1 $filename%03d.bmp
-~~~
-
-
 ## Ffmpeg: compress
 
 ~~~
@@ -717,6 +710,13 @@ for i in os.listdir():
 ## Ffmpeg: 下载m3u8
 
 	ffmpeg -i https...m3u8 -c copy -bsf:a aac_adtstoasc o.mp4
+
+
+## Ffmpeg: 抽帧
+
+~~~
+ffmpeg -i file.mpg -r 1/1 $filename%03d.bmp
+~~~
 
 
 ## Git
@@ -1547,6 +1547,16 @@ pandoc 默认生成三级目录。
 <https://github.com/lutzroeder/netron/blob/master/README.md>
 
 
+## Nodejs: cjs -> exe
+
+~~~
+npm i @vercel/ncc pkg -g
+ncc build ...cjs -o exePkg
+cd exePkg
+pkg .\index.cjs -t node16-win-x64
+~~~
+
+
 ## Nodejs: npm: initialze
 
 <https://nodejs.org/en/download/>
@@ -1566,16 +1576,6 @@ npm config set registry https://registry.npm.taobao.org/
 	npm run dev
 
 
-## Nodejs: cjs -> exe
-
-~~~
-npm i @vercel/ncc pkg -g
-ncc build ...cjs -o exePkg
-cd exePkg
-pkg .\index.cjs -t node16-win-x64
-~~~
-
-
 ## Office365
 
 <https://www.ruanfun.com/>
@@ -1591,14 +1591,14 @@ pkg .\index.cjs -t node16-win-x64
 	sudo pacman -R $(pacman -Qdtq)
 
 
-## Path
-
-	export PATH="$PATH:/...
-
-
 ## Pandoc: md to docx
 
 	pandoc -o o.docx -f markdown -t docx i.md
+
+
+## Path
+
+	export PATH="$PATH:/...
 
 
 ## Python: MongoDB
@@ -1953,6 +1953,15 @@ v.run "C:\Users\Shine\runtime\1.bat /start", 0
 在“计划任务”中新建计划任务，以最高权限运行: 
 
 	w32tm /resync
+
+
+## Youtube: youtube-dl
+
+    with installed: ffmpeg, aria2c, python
+
+    to install this: pip install youtube-dl
+
+    youtube-dl -x --audio-quality 0 --audio-format m4a --external-downloader aria2c --external-downloader-args '-x 16 -s 16' --proxy http://127.0.0.1:3359 "...(url)"
 
 
 ## ssh: without password
