@@ -1576,10 +1576,11 @@ npm config set registry https://registry.npm.taobao.org/
 	npm run dev
 
 
-## Office365
+## Office365: Deactivate
 
-<https://www.ruanfun.com/>
-<https://www.luymm.com/archives/420/>
+	cd C:\Program Files\Microsoft Office\Office16
+	cscript ospp.vbs /dstatus
+	cscript ospp.vbs /unpkey:[last five characters of product key]
 
 
 ## Pacman: Remove
@@ -1906,7 +1907,7 @@ VMware Workstation Pro 16 许可证密钥，批量永久激活:
 	ipconfig /flushdns
 
 
-# Windows: Onedrive在文件资源管理器关闭侧栏
+## Windows: Onedrive在文件资源管理器关闭侧栏
 
 	regedit:: 计算机\HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6} :: System.IsPinnedToNameSpaceTree => 0
 
