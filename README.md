@@ -155,29 +155,10 @@ termux::
 
 ## Android: Termux: CodeServer
 
-	pkg install -y python nodejs yarn vim
-	exit
-
-	pkg uninstall -y git
-	pkg install -y git
-	yarn global add code-server
+	pkg install -y python nodejs-lts vim
+	npm install --global code-server --unsafe-perm
+	sudo npm install -g @microsoft/1ds-core-js minimist yauzl
 	
-	cd ~/.config/yarn/global/node_modules/code-server/lib/vscode/node_modules/spdlog/
-	vim binding.gyp
-
-	"targets": [{
-			"target_name": "spdlog",
-	+       "libraries": [ "-latomic" ], 
-			"sources": [
-					"src/main.cc",
-					"src/logger.cc"
-			],
-
-	npm install
-	pkg install ripgrep -y
-	cd ~/.config/yarn/global/node_modules/code-server/lib/vscode/node_modules/vscode-ripgrep/bin
-	ln -s $(which rg) .
-	pkg install openssl-tool
 	code-server --bind-addr 0.0.0.0:8080 --disable-telemetry --auth none
 
 
