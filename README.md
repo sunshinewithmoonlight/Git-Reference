@@ -673,6 +673,26 @@ p.then( v => {
 ~~~
 
 
+## Fedora：Code Server
+
+	curl -fsSL https://code-server.dev/install.sh | sh -s
+
+
+## Ffmpeg: compress
+
+~~~
+import os
+
+for i in os.listdir():
+    os.system('ffmpeg -y -i "%s" -vcodec h264 -acodec aac  "/Users/shine/Desktop/%s"' %(i, i))
+~~~
+
+
+## Ffmpeg: cut
+
+	ffmpeg -ss 00:01:00 -i ...mp4 -o 00:02:00 -c copy o.mp4
+
+
 ## Ffmpeg: flac:m4a
 
 ~~~
@@ -689,21 +709,6 @@ do
   ffmpeg -i "$filename" -c:a alac -c:v copy "${filename%.*}.m4a"
 done
 ~~~
-
-
-## Ffmpeg: compress
-
-~~~
-import os
-
-for i in os.listdir():
-    os.system('ffmpeg -y -i "%s" -vcodec h264 -acodec aac  "/Users/shine/Desktop/%s"' %(i, i))
-~~~
-
-
-## Ffmpeg: cut
-
-	ffmpeg -ss 00:01:00 -i ...mp4 -o 00:02:00 -c copy o.mp4
 
 
 ## Ffmpeg: 下载m3u8
@@ -1890,6 +1895,11 @@ VMware Workstation Pro 16 许可证密钥，批量永久激活:
 <https://devblogs.microsoft.com/python/unable-to-find-vcvarsall-bat/>
 
 
+## Windows: Onedrive在文件资源管理器关闭侧栏
+
+	regedit:: 计算机\HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6} :: System.IsPinnedToNameSpaceTree => 0
+
+
 ## Windows: Samba提示密码不正确
 
 - secpol.msc -> “本地策略” –> “安全选项” -> 网络安全:LAN管理器身份验证级别，随便设置一个，确定
@@ -1904,11 +1914,6 @@ VMware Workstation Pro 16 许可证密钥，批量永久激活:
 <https://www.ipaddress.com/>
 
 	ipconfig /flushdns
-
-
-## Windows: Onedrive在文件资源管理器关闭侧栏
-
-	regedit:: 计算机\HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6} :: System.IsPinnedToNameSpaceTree => 0
 
 
 ## Windows: powercfg 卓越性能
