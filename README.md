@@ -20,17 +20,20 @@ adb shell input roll <dx> <dy> (Default: trackball)
 
 ## ADB: net
 
-方法1: 数据线连接后电脑端: 
+方法1: 数据线连接后电脑端
+
 ```
 adb devices
 adb tcpip 5555
 ```
-方法2: 安卓端: 
+
+方法2: 安卓端
+
 ```
 su
 setprop service.adb.tcp.port 5555 && stop adbd && start adbd
 ```
-: 
+
 ```
 adb connect ...:5555
 ```
@@ -162,19 +165,6 @@ termux::
 	code-server --bind-addr 0.0.0.0:8080 --disable-telemetry --auth none
 
 
-## Android: Termux: Minio
-
-	pkg install wget && wget https://dl.minio.io/server/minio/release/linux-arm/minio -c && chmod +x minio && su -c 'iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to- port 8080' && (MINIO_ACCESS_KEY=shine MINIO_SECRET_KEY=sunshine /data/data/com.termux/files/home/minio server /sdcard --address ":1080"&)
-	
-
-
-## Android: Termux: Numpy
-
-	curl -LO https://its-pointless.github.io/setup-pointless-repo.sh
-	bash setup-pointless-repo.sh
-	pkg install numpy
-
-
 ## Android: Termux: bashrc
 
 	vim .bashrc
@@ -257,48 +247,6 @@ dd if=/dev/block/bootdevice/by-name/boot of=/sdcard/boot.img
 	fastboot.exe boot twrp.img
 
 
-## BaiduAPI: translate 百度翻译API
-
-<https://fanyi-api.baidu.com/manage/developer>
-
-~~~
-import requests
-import random
-import json
-from hashlib import md5
-
-appid = 'INPUT_YOUR_APPID'
-appkey = 'INPUT_YOUR_APPKEY'
-
-# For list of language codes, please refer to `https://api.fanyi.baidu.com/doc/21`
-from_lang = 'en'
-to_lang =  'zh'
-
-endpoint = 'http://api.fanyi.baidu.com'
-path = '/api/trans/vip/translate'
-url = endpoint + path
-
-query = 'Hello World! This is 1st paragraph.\nThis is 2nd paragraph.'
-
-# Generate salt and sign
-def make_md5(s, encoding='utf-8'):
-    return md5(s.encode(encoding)).hexdigest()
-
-salt = random.randint(32768, 65536)
-sign = make_md5(appid + query + str(salt) + appkey)
-
-headers = {'Content-Type': 'application/x-www-form-urlencoded'}
-payload = {'appid': appid, 'q': query, 'from': from_lang, 'to': to_lang, 'salt': salt, 'sign': sign}
-
-r = requests.post(url, params=payload, headers=headers)
-result = r.json()
-
-# Show response
-print(json.dumps(result, indent=4, ensure_ascii=False))
-
-~~~
-
-
 ## Chrome: 扩展
 
 <https://crxdl.com/>
@@ -308,7 +256,7 @@ print(json.dumps(result, indent=4, ensure_ascii=False))
 打开扩展程序页面，选中右上方开发人员模式复选框，点击载入正在开发的扩展程序，选中刚刚解压出来的文件夹。
 
 
-## Crawl: NeteaseMusic: title
+## 抓取: NeteaseMusic: title
 
 在控制台中键入
 
@@ -332,7 +280,7 @@ print(json.dumps(result, indent=4, ensure_ascii=False))
 	document.execCommand('copy');
 
 
-## Crawl: betterprogramming.pub : Markdown
+## 抓取: betterprogramming.pub : Markdown
 
 <https://betterprogramming.pub>
 
@@ -423,7 +371,7 @@ console.save(v, '1.md')
 ~~~
 
 
-## Crawl: cnki yearbook
+## 抓取: cnki yearbook
 
 <https://data.cnki.net/area/yearbook/Single/N2022010155?z=D09>
 
@@ -524,7 +472,7 @@ for i in os.listdir("a"):
 ~~~
 
 
-## Crawl: 中科院分区表
+## 抓取: 中科院分区表
 
 - 仍然存在延时不够未能保存当前页面数据的bug
 
@@ -802,7 +750,7 @@ $ git pull origin master
 	git push origin HEAD --force
 
 
-## Golang
+## Golang: initialze
 
 ```
 export GO111MODULE=on
@@ -811,93 +759,7 @@ export GOPROXY=https://mirrors.aliyun.com/goproxy/
 ```
 
 
-## Html: Inject: Yuketang: call when exercise
-
-~~~
-var script = document.createElement('script');
-script.src = "https://smtpjs.com/v3/smtp.js";
-document.getElementsByTagName('head')[0].appendChild(script);
-script = document.createElement('script');
-script.src = "https://code.jquery.com/jquery-3.4.1.min.js";
-document.getElementsByTagName('head')[0].appendChild(script);
-sendAvailable= true
-
-setTimeout(function(){
-$("body").bind("DOMNodeInserted", function(e){
-if ($(e.target).is('.page-exercise')){
-	if (sendAvailable){
-	sendAvailable= false
-	Email.send({
-		Host: "smtp.qq.com",
-		Username: "...",
-		Password: "...",
-		To: '...',
-		From: "...",
-		Subject: "Exercise from Yu Ke Tang",
-		Body: ""
-		})
-		.then(function (message) {
-			console.log("Mail has been sent successfully")
-			setTimeout(function(){
-			sendAvailable= true;
-			}, 3000);
-		});
-	}
-}
-});
-}, 1000);
-~~~
-
-- 油猴插件
-	
-	~~~
-	// ==UserScript==
-	// @name         雨课堂提醒
-	// @namespace    http://tampermonkey.net/
-	// @version      1
-	// @description  try to take over the world!
-	// @author       You
-	// @match        https://changjiang.yuketang.cn/lesson/fullscreen/*
-	// @icon         https://www.google.com/s2/favicons?domain=tampermonkey.net
-	// @grant        none
-	// @require      https://smtpjs.com/v3/smtp.js
-	// @require      https://code.jquery.com/jquery-3.4.1.min.js
-	// ==/UserScript==
-
-	(function(){
-
-	var sendAvailable= true
-
-	setTimeout(function(){
-	$("body").bind("DOMNodeInserted", function(e){
-		console.log(e.target)
-	if ($(e.target).is('.page-exercise')){
-		if (sendAvailable){
-		sendAvailable= false
-		Email.send({
-			Host: "smtp.qq.com",
-			Username: "...",
-			Password: "...",
-			To: '...',
-			From: "...",
-			Subject: "Exercise from Yu Ke Tang",
-			Body: ""
-			})
-			.then(function (message) {
-				console.log("Mail has been sent successfully")
-				setTimeout(function(){
-				sendAvailable= true;
-				}, 3000);
-			});
-		}
-	}
-	});
-	}, 1000);
-	})();
-	~~~
-
-
-## IOS: PUBG: better
+## IOS: PUBG
 
 关闭查找iPhone
 
@@ -1101,7 +963,7 @@ sudo /usr/share/sangfor/EasyConnect/resources/shell/sslservice.sh
 	~~~
 
 
-## Linux: Arch: Pacman: install zst file
+## Linux: Arch: Pacman: install zst
 
 	su
 	cd /var/ca*/pac*/*/
@@ -1361,7 +1223,7 @@ gpm必须使用多个参数启动，参数在/etc/conf.d/gpm文件中指定。
 <https://wiki.osdev.org/Main_Page> 
 
 
-## Linux: archive: rar
+## Linux: rar
 
 解压
 
@@ -1426,7 +1288,7 @@ networksetup -setairportnetwork en... ... ...
 ~~~
 
 
-## MacOS: dont sleep
+## MacOS: avoid sleep
 
 	su
 
@@ -1587,6 +1449,15 @@ npm config set registry https://registry.npm.taobao.org/
 	cscript ospp.vbs /unpkey:[last five characters of product key]
 
 
+## Onedrive: 改善连接
+
+	cd %systemroot%\system32\drivers
+	sc query cldflt
+	sc config cldflt start=auto
+
+	重启
+
+
 ## Pacman: Remove
 
 	sudo pacman -Rcns ...
@@ -1677,14 +1548,6 @@ pip3 install pysqlcipher3
 	os.environ['HTTPS_PROXY'] = proxy
 
 	#your code goes here
-
-
-## RPI: Manjaro: RPi.GPIO
-
-	(sudo pacman -S python-pip)
-	(pacman -S python python-pip base-devel)
-	
-	yay --aur python-raspberry-gpio
 
 
 ## RPI: Manjaro: vnc
@@ -1822,29 +1685,7 @@ export RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustup
 - 重启电脑
 
 
-## TensorFlow: Could not find a version that satisfies the requirement tensorflow
-
-参考: <https://pypi.org/project/tensorflow/#files>
-
-TensorFlow版本目前还不支持Python新版本。
-
-```
-pip install tensorflow-cpu
-
-```
-
-
-## Tesserract
-
-<https://github.com/UB-Mannheim/tesseract/wiki>
-<https://github.com/tesseract-ocr/tessdata>
-
-```
-tesseract 01.png 02 -l chi_sim
-```
-
-
-## VMware: MacOS
+## VMware 16
 
 Unlocker: 
 
