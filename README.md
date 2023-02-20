@@ -626,6 +626,19 @@ p.then( v => {
 	curl -fsSL https://code-server.dev/install.sh | sh -s
 
 
+## Fedora：Gnome: Desktop
+
+	vim ~/.local/share/applications/Clash.desktop
+
+	[Desktop Entry]
+	Exec=/home/shine/.runtime/Clash/cfw
+	Icon=/home/shine/.runtime/Clash/Clash_Logo.png
+	Name=Clash
+	NoDisplay=false
+	StartupNotify=true
+	Type=Application
+
+
 ## Ffmpeg: compress
 
 ~~~
@@ -1770,7 +1783,7 @@ VMware Workstation Pro 16 许可证密钥，批量永久激活:
 :start
 ping -n 2 114.114.114.114 | find "TTL=" >nul
 if errorlevel 1 (
-    rasdial rasdial 2021120326@cmu Cong@1998
+    rasdial rasdial ... ...
 )
 timeout 5
 goto:start
