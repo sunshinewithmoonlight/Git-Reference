@@ -1684,6 +1684,11 @@ export RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustup
 ```
 
 
+# Steam: Proton: Online
+
+	sudo ln -rsf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+
+
 ## Steam: VAC
 
 - 关闭Steam
