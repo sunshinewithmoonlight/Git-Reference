@@ -1468,7 +1468,7 @@ npm config set registry https://registry.npm.taobao.org/
 	sc query cldflt
 	sc config cldflt start=auto
 
-	重启
+重启
 
 
 ## Pacman: Remove
@@ -1684,7 +1684,7 @@ export RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustup
 ```
 
 
-# Steam: Proton: Online
+## Steam: Proton: Online
 
 	sudo ln -rsf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 
