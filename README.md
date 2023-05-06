@@ -654,6 +654,30 @@ for i in os.listdir():
 	ffmpeg -ss 00:01:00 -i ...mp4 -o 00:02:00 -c copy o.mp4
 
 
+## Ffmpeg: mp4:aac
+
+~~~
+import os
+import shlex
+
+def extract_audio(folder_path):
+    # 获取文件夹中所有的视频文件
+    videos = [os.path.join(folder_path, f) for f in os.listdir(folder_path) if f.endswith(('.mp4', '.mkv', '.avi', '.mov', '.flv'))]
+    
+    # 遍历每个视频文件并提取音频
+    for video in videos:
+        # 使用 ffmpeg 提取音频
+        output_file = os.path.splitext(video)[0] + '.aac'
+        os.system(f"ffmpeg -i {shlex.quote(video)} -vn -acodec copy {output_file}")
+        
+    print('音频提取完成！')
+
+if __name__ == '__main__':
+    folder_path = input('请输入文件夹路径：')
+    extract_audio(folder_path)
+~~~
+
+
 ## Ffmpeg: flac:m4a
 
 ~~~
