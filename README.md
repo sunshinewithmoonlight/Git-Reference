@@ -78,6 +78,73 @@ rem adb shell rm /sdcard/screenshot.png
 	python -m weditor
 
 
+## Airmon-ng：Cap抓包
+
+~~~
+su
+airmon-ng start wlan0
+airodump-ng wlan0mon
+airodump-ng -w cap1 -c ... --bssid ... wlanOmon
+~~~
+
+发送deauth：
+
+~~~
+sudo aireplay-ng --deauth 0 -a ... wlan0mon
+~~~
+
+
+检测是否有设备连接到目标网络，并在检测到设备连接时发出提示音：
+
+~~~
+#!/bin/bash
+
+# 检查是否提供了 BSSID 和 channel 参数
+if [ "$#" -ne 2 ]; then
+    echo "用法: $0 <BSSID> <CHANNEL>  例如： ./this.sh  18:F2:2C:D0:EE:64  6"
+    exit 1
+fi
+
+BSSID="$1"
+CHANNEL="$2"
+OUTPUT_FILE=$(mktemp /tmp/cap1-XXXXXX)
+
+# 启动监控模式
+sudo airmon-ng start wlan0
+
+# 启动 airodump-ng 并保存输出到文件
+sudo airodump-ng wlan0mon -w $OUTPUT_FILE --output-format csv -d $BSSID -c $CHANNEL &
+
+echo "正在监控目标网络 $BSSID..."
+AIRODUMP_PID=$!
+
+cleanup() {
+    echo "清理中..."
+    sudo kill $AIRODUMP_PID
+    sudo airmon-ng stop wlan0mon
+    rm ${OUTPUT_FILE}-01.csv ${OUTPUT_FILE}-01.kismet.csv ${OUTPUT_FILE}-01.kismet.netxml ${OUTPUT_FILE}-01.log.csv 2>/dev/null
+    exit
+}
+
+trap cleanup EXIT
+
+while true; do
+    if [ -f "${OUTPUT_FILE}-01.csv" ]; then
+        # 检查输出文件中是否有新设备连接
+        if grep -q $BSSID "${OUTPUT_FILE}-01.csv"; then
+            # 获取连接设备的数量
+            DEVICE_COUNT=$(grep $BSSID "${OUTPUT_FILE}-01.csv" | wc -l)
+            if [ $DEVICE_COUNT -gt 1 ]; then
+                echo "检测到新设备连接！"
+                beep
+            fi
+        fi
+    fi
+    sleep 10  # 每 10 秒检查一次
+done
+~~~
+
+
 ## Android Studio: "Plugin with id 'kotlin-android' not found"
 
 当你的使用Kotlin编写的android项目中出现Plugin with id 'kotlin-android' not found.
@@ -247,6 +314,75 @@ dd if=/dev/block/bootdevice/by-name/boot of=/sdcard/boot.img
 	fastboot.exe boot twrp.img
 
 
+## AppleScript：模拟点击
+
+通过AppleScript脚本，在Mac系统设置中点击菜单中最后一个名为"ShiningPad"的项，将"ShiningPad"作为扩展或镜像屏幕。
+
+环境为macOS快捷指令。
+
+~~~
+on run {input, parameters}
+	
+	
+	tell application "System Settings"
+		activate
+		delay 1
+		set the current pane to pane id "com.apple.Displays-Settings.extension"
+		delay 1
+	end tell
+	
+	tell application "System Events"
+		tell process "System Settings"
+			-- 获取前台窗口
+			activate
+			delay 1
+			set displayWindow to front window
+			
+			--log "Display window: " & (name of displayWindow as string)
+			
+			-- 列出窗口内所有的UI元素，帮助调试
+			--set allUIElements to entire contents of displayWindow
+			--repeat with uiElement in allUIElements
+			--	log "UI Element: " & (description of uiElement as string) & ", Role: " & (role of uiElement as string)
+			--end repeat
+			
+			-- 尝试获取第一个弹出按钮（假设是“添加”按钮）
+			set addButton to pop up button "添加" of group 1 of group 2 of splitter group 1 of group 1 of displayWindow
+			click addButton
+			delay 1
+			
+			-- 获取菜单项总数
+			set menuItems to menu items of menu 1 of addButton
+			set menuItemCount to count of menuItems
+			--log menuItemCount
+			
+			-- 寻找最后一个"ShiningPad"菜单项
+			set lastShiningPad to null
+			repeat with i from 1 to menuItemCount
+				if name of menu item i of menu 1 of addButton is "ShiningPad" then
+					set lastShiningPad to i
+				end if
+			end repeat
+			
+			-- 如果找到了最后一个"ShiningPad"，则点击它
+			if lastShiningPad is not null then
+				click menu item lastShiningPad of menu 1 of addButton
+			else
+				log "没有找到菜单项ShiningPad"
+			end if
+			
+			delay 1
+		end tell
+	end tell
+	
+	quit application "System Settings"
+	
+	
+	return input
+end run
+~~~
+
+
 ## Chrome: 扩展
 
 <https://crxdl.com/>
@@ -254,371 +390,6 @@ dd if=/dev/block/bootdevice/by-name/boot of=/sdcard/boot.img
 将下载来的文件后缀名 *.crx 改成 *.rar，解压这个压缩文件得到一个文件夹。
 如果解压出的文件夹中有"\_metadata"，将前面的"\_"去掉，否则无法加载。
 打开扩展程序页面，选中右上方开发人员模式复选框，点击载入正在开发的扩展程序，选中刚刚解压出来的文件夹。
-
-
-## 抓取: NeteaseMusic: title
-
-在控制台中键入
-
-	var importJs=document.createElement('script')
-	importJs.setAttribute("type","text/javascript")
-	importJs.setAttribute("src", 'http://ajax.microsoft.com/ajax/jquery/jquery-1.4.min.js')
-	document.getElementsByTagName("head")[0].appendChild(importJs)
-	console.log("如果遇到错误，可能是jQuery尚未加载完成；如果复制的结果为空，请先在检查元素中点击一下歌曲名（刷新页面后点击一次即可）。请重新执行该脚本");
-	var v=[];
-	var name="";
-	var author="";
-	$("b").each(function(i, i2){
-		name= $(this).attr("title")
-		author= $(this).parents("td").next().next().children("div").attr("title")
-		v.push(name+" "+author);
-		});
-	var v2 = v.join("\n");
-	console.log(v2)
-	console.log("以上内容将被复制到剪贴板")
-	$('<textarea>').val(v2).appendTo('body').select();
-	document.execCommand('copy');
-
-
-## 抓取: betterprogramming.pub : Markdown
-
-<https://betterprogramming.pub>
-
-~~~
-script = document.createElement('script');
-script.src = "https://code.jquery.com/jquery-3.4.1.min.js";
-document.getElementsByTagName('head')[0].appendChild(script);
-
-$('pre strong').replaceWith(function(){
-    return $(this).text()
-})
-$('pre br').replaceWith(function(){
-    return "\n"
-})
-$('code').replaceWith(function(){
-    return "`"+ $(this).text() +"`"
-})
-
-var v = ""
-var previousType = 0
-
-$('article div div section').find('*:not(div)').each(function(i, i2){
-
-    if ($(this).attr('id')!==undefined){
-
-        if ( $(this).parent('pre').length==1 ){
-            
-            if (previousType == 1){
-                
-                v= v.substring(0, v.length -5) + $(this).text() +"\n~~~\n\n"
-            } else {
-                
-                v += "~~~\n"+ $(this).text() +"\n~~~\n\n"
-                previousType = 1
-            }
-        } else if ( $(this).is('h1, h2, h3, h4, h5, h6') ) {
-            
-            var hWrap = new Array(parseInt(  $(this).prop('nodeName').substring(1,2) ) + 1).join('#') +" ";
-
-            v += hWrap+ $(this).text() +"\n\n"
-            previousType = 2
-        } else if ( $(this).parent('blockquote').length==1 ){
-            
-            if (previousType == 3){
-                
-                v = v.substring(0, v.length -1) +">\n> "+ $(this).text() +"\n\n"
-            } else {
-                
-                v += "> "+ $(this).text() +"\n\n"
-                previousType = 3
-            }
-        } else {
-            
-            v += $(this).text() +"\n\n"
-            previousType = 4
-        }
-    }
-})
-
-(function(console){
-
-    console.save = function(data, filename){
-
-        if(!data) {
-            console.error('Console.save: No data')
-            return;
-        }
-
-        if(!filename) filename = 'console.json'
-
-        if(typeof data === "object"){
-            data = JSON.stringify(data, undefined, 4)
-        }
-
-        var blob = new Blob([data], {type: 'text/json'}),
-            e    = document.createEvent('MouseEvents'),
-            a    = document.createElement('a')
-
-        a.download = filename
-        a.href = window.URL.createObjectURL(blob)
-        a.dataset.downloadurl =  ['text/json', a.download, a.href].join(':')
-        e.initMouseEvent('click', true, false, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null)
-        a.dispatchEvent(e)
-    }
-})(console)
-
-console.save(v, '1.md')
-~~~
-
-
-## 抓取: cnki yearbook
-
-<https://data.cnki.net/area/yearbook/Single/N2022010155?z=D09>
-
-js:
-~~~
-var v0 = {}
-var v0_array = []
-
-function f3(a){
-    // 先翻页再拉取数据
-    Pagination('16', a, a+1,'number')
-    setTimeout(f2(a) , 1000)
-}
-
-function f2(a){
-    $(".model_a").each(function(i1, i2){
-        // 拉取中文名
-        v0[$(this).attr("data-filename")] = $(this).children("span").text()
-        });
-}
-
-function f1(){
-    // 先拉取数据
-    $(".model_a").each(function(i1, i2){
-        v0[$(this).attr("data-filename")] = $(this).children("span").text()
-        });
-
-    for (var i = 1; i <= 16; i++){
-        setTimeout("f3("+ i +")" , i*2000)
-    }
-}
-
-
-
-
-// 开始拉取数据   {"N2022010155000007":"1-1-1 医疗卫生机构数", ...
-f1()
-
-
-// 查看拉取的数量
-Object.keys(v0).length
-
-
-// 将JSON的键导入数组
-Object.entries(v0).forEach(([k, v]) => {
-    if (v !=""){
-        v0_array.push(k)
-    }
-})
-
-
-function downloadFile(a) {
-    const link = document.createElement("a");
-    link.style.display = "none";
-    link.href = "https://data.cnki.net/download/excel?filecode=" + a;
-    link.download = v0[a]+ ".xls";
-  
-    document.body.appendChild(link);
-    link.click();
-
-    setTimeout(() => {
-      URL.revokeObjectURL(link.href);
-      link.parentNode.removeChild(link);
-    }, 0);
-  }
-
-
-// 一部分一部分地下载，共302条
-for (var i = 278; i < v0_array.length; i++){
-    setTimeout("downloadFile('"+ v0_array[i] +"')", (i-277)*1000)
-}
-
-
-// 存入 localStorage 和取出
-localStorage.setItem('v0', JSON.stringify(v0))
-localStorage.setItem('v0_array', JSON.stringify(v0_array))
-
-
-v0 = JSON.parse(localStorage.getItem('v0'))
-v0_array = JSON.parse(localStorage.getItem('v0_array'))
-
-
-// v0_array.indexOf("N2022010155000323")
-~~~
-
-python:
-~~~
-import os
-v = { ... }
-for i in os.listdir("a"):
-    v1 = i.split(".")[0][-17:]
-    
-    try:
-        os.rename(os.path.join("a", i), v[v1].replace('/','、')+".xls")
-    except:
-        print(v[v1])
-        pass
-~~~
-
-
-## 抓取: 中科院分区表
-
-- 仍然存在延时不够未能保存当前页面数据的bug
-
-<http://www.fenqubiao.com>
-
-~~~
-function table2JSON(){
-    $('tbody tr').each(function(){
-        objGlobal[$(this).find('td a').text()] = {
-            "title": $(this).find('td a').text(),
-            "review": $(this).children('td').eq(2).text(),
-            "q": $(this).children('td').eq(3).text().replace(' ', ''),
-            "if3": $(this).children('td').eq(4).text(),
-        }
-    })
-}
-
-function table2JSON_next(i){
-    console.log(i);
-    __doPostBack('ctl00$ContentPlaceHolder1$AspNetPager1', i)
-    setTimeout( "table2JSON()" , 1700);
-}
-
-function save2localStorage(){
-    console.log(Object.keys(objGlobal).length +" items renewed.\nStringified JSON has been saved into localStorage::journalDictonary_outputs.\n -> Exec ' Object.keys(JSON.parse(localStorage.getItem('journalDictonary_outputs'))).length ' to get the quantity.\n -> Exec 'console.save(localStorage.getItem(\"journalDictonary_outputs\"), \"1.json\")' to save.");
-
-    let vW = { ...JSON.parse(localStorage.getItem('journalDictonary_outputs')) , ...objGlobal}
-    localStorage.setItem('journalDictonary_outputs', JSON.stringify(vW))
-}
-
-function start_func(){
-
-    var v = $('#ContentPlaceHolder1_AspNetPager1 a:last').attr('href').split("'")
-    var vLength = v.length
-    var totalPage = parseInt( v[vLength-2] )
-    if (localStorage.getItem('journalDictonary_outputs')===null){
-        localStorage.setItem('journalDictonary_outputs', JSON.stringify({}))
-    }
-    objGlobal = {}
-    table2JSON()
-    for ( let i=2; i <= totalPage; i++ ){
-
-        setTimeout( "table2JSON_next("+ i +")" , i*2000)
-    }
-
-    setTimeout( "save2localStorage()" , (totalPage+2)*2000)
-}
-
-function nextP(i){
-    __doPostBack('ctl00$ContentPlaceHolder1$AspNetPager1', i)
-}
-
-function init_start2(){
-    var v = $('#ContentPlaceHolder1_AspNetPager1 a:last').attr('href').split("'")
-    var vLength = v.length
-    var totalPage = parseInt( v[vLength-2] )
-    console.log("Total pages number: " + totalPage)
-    for ( let i=2; i <= totalPage; i++ ){
-        setTimeout("nextP("+ i +")" , i*1000)
-
-    }
-    setTimeout("nextP(1)" , (totalPage+1)*1000)
-    setTimeout("start_func()", (totalPage+2)*1000)
-}
-
-function init_start(){
-    
-    $('#ContentPlaceHolder1_btnSearch').trigger('click')
-    setTimeout( "init_start2()", 500 )
-
-}
-
-(function(console){
-
-    console.save = function(data, filename){
-
-        if(!data) {
-            console.error('Console.save: No data')
-            return;
-        }
-
-        if(!filename) filename = 'console.json'
-
-        if(typeof data === "object"){
-            data = JSON.stringify(data, undefined, 4)
-        }
-
-        var blob = new Blob([data], {type: 'text/json'}),
-            e    = document.createEvent('MouseEvents'),
-            a    = document.createElement('a')
-
-        a.download = filename
-        a.href = window.URL.createObjectURL(blob)
-        a.dataset.downloadurl =  ['text/json', a.download, a.href].join(':')
-        e.initMouseEvent('click', true, false, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null)
-        a.dispatchEvent(e)
-    }
-})(console)
-
-init_start()
-
-
-/*
-Object.keys(JSON.parse(localStorage.getItem('journalDictonary_outputs'))).length
-
-localStorage.removeItem('journalDictonary_outputs')
-
-
-    //setTimeout("__doPostBack('ctl00$ContentPlaceHolder1$AspNetPager1', "+ i +")", 1000)
-    // $('input[type=text]').val(i)
-    // $('input[type=submit]').trigger('click')
-function sleep(ms) {
-    return new Promise((resolve, reject)=>setTimeout(resolve, ms));
-}
-
-
-
-function table2JSON(v){
-    $('tbody tr').each(function(){
-        v[$(this).find('td a').text()] = {
-            "title": $(this).find('td a').text(),
-            "review": $(this).children('td').eq(2).text(),
-            "q": $(this).children('td').eq(3).text(),
-            "if3": $(this).children('td').eq(4).text(),
-        }
-    })
-}
-
-const p = new Promise((resolve,reject) => {
-    resolve({})
-})
-
-p.then( v => {
-    console.log(v)
-    return v+1
-
-}).then( v=>{
-    setTimeout("console.log("+ v +")", 1000);
-    return v+1
-
-}).then( v=>{
-    console.log(v)
-
-});
-*/
-~~~
 
 
 ## Fedora：Code Server
@@ -654,6 +425,24 @@ for i in os.listdir():
 	ffmpeg -ss 00:01:00 -i ...mp4 -o 00:02:00 -c copy o.mp4
 
 
+## Ffmpeg: flac:m4a
+
+~~~
+ffmpeg -i ... -c:a alac -c:v copy ...
+~~~
+
+~~~
+#!/bin/zsh
+
+DIRECTORY=$1
+
+for filename in "$DIRECTORY"/*.flac
+do
+  ffmpeg -i "$filename" -c:a alac -c:v copy "${filename%.*}.m4a"
+done
+~~~
+
+
 ## Ffmpeg: mp4:aac
 
 ~~~
@@ -675,24 +464,6 @@ def extract_audio(folder_path):
 if __name__ == '__main__':
     folder_path = input('请输入文件夹路径：')
     extract_audio(folder_path)
-~~~
-
-
-## Ffmpeg: flac:m4a
-
-~~~
-ffmpeg -i ... -c:a alac -c:v copy ...
-~~~
-
-~~~
-#!/bin/zsh
-
-DIRECTORY=$1
-
-for filename in "$DIRECTORY"/*.flac
-do
-  ffmpeg -i "$filename" -c:a alac -c:v copy "${filename%.*}.m4a"
-done
 ~~~
 
 
@@ -1260,15 +1031,6 @@ gpm必须使用多个参数启动，参数在/etc/conf.d/gpm文件中指定。
 <https://wiki.osdev.org/Main_Page> 
 
 
-## Linux: rar
-
-解压
-
-~~~
-unrar e ...rar ./dir/
-~~~
-
-
 ## Linux: archive: zip multipart
 
 ~~~
@@ -1280,6 +1042,15 @@ zip -r -s 1g output.zip ...
 
 ~~~
 du -hs $(ls -A)
+~~~
+
+
+## Linux: rar
+
+解压
+
+~~~
+unrar e ...rar ./dir/
 ~~~
 
 
@@ -1493,6 +1264,15 @@ npm config set registry https://registry.npm.taobao.org/
 	sc config cldflt start=auto
 
 重启
+
+
+## PDF：去水印
+
+<https://ghostscript.com/releases/gsdnld.html>
+
+~~~
+gswin64c -o ... -sDEVICE=pdfwrite -dFILTERVECTOR ...
+~~~
 
 
 ## Pacman: Remove
@@ -1882,4 +1662,369 @@ rm ~/id_rsa.pub
 
 ~~~
 player.play({vid:'k3326hehdb0'})
+~~~
+
+
+## 抓取: NeteaseMusic: title
+
+在控制台中键入
+
+	var importJs=document.createElement('script')
+	importJs.setAttribute("type","text/javascript")
+	importJs.setAttribute("src", 'http://ajax.microsoft.com/ajax/jquery/jquery-1.4.min.js')
+	document.getElementsByTagName("head")[0].appendChild(importJs)
+	console.log("如果遇到错误，可能是jQuery尚未加载完成；如果复制的结果为空，请先在检查元素中点击一下歌曲名（刷新页面后点击一次即可）。请重新执行该脚本");
+	var v=[];
+	var name="";
+	var author="";
+	$("b").each(function(i, i2){
+		name= $(this).attr("title")
+		author= $(this).parents("td").next().next().children("div").attr("title")
+		v.push(name+" "+author);
+		});
+	var v2 = v.join("\n");
+	console.log(v2)
+	console.log("以上内容将被复制到剪贴板")
+	$('<textarea>').val(v2).appendTo('body').select();
+	document.execCommand('copy');
+
+
+## 抓取: betterprogramming.pub : Markdown
+
+<https://betterprogramming.pub>
+
+~~~
+script = document.createElement('script');
+script.src = "https://code.jquery.com/jquery-3.4.1.min.js";
+document.getElementsByTagName('head')[0].appendChild(script);
+
+$('pre strong').replaceWith(function(){
+    return $(this).text()
+})
+$('pre br').replaceWith(function(){
+    return "\n"
+})
+$('code').replaceWith(function(){
+    return "`"+ $(this).text() +"`"
+})
+
+var v = ""
+var previousType = 0
+
+$('article div div section').find('*:not(div)').each(function(i, i2){
+
+    if ($(this).attr('id')!==undefined){
+
+        if ( $(this).parent('pre').length==1 ){
+            
+            if (previousType == 1){
+                
+                v= v.substring(0, v.length -5) + $(this).text() +"\n~~~\n\n"
+            } else {
+                
+                v += "~~~\n"+ $(this).text() +"\n~~~\n\n"
+                previousType = 1
+            }
+        } else if ( $(this).is('h1, h2, h3, h4, h5, h6') ) {
+            
+            var hWrap = new Array(parseInt(  $(this).prop('nodeName').substring(1,2) ) + 1).join('#') +" ";
+
+            v += hWrap+ $(this).text() +"\n\n"
+            previousType = 2
+        } else if ( $(this).parent('blockquote').length==1 ){
+            
+            if (previousType == 3){
+                
+                v = v.substring(0, v.length -1) +">\n> "+ $(this).text() +"\n\n"
+            } else {
+                
+                v += "> "+ $(this).text() +"\n\n"
+                previousType = 3
+            }
+        } else {
+            
+            v += $(this).text() +"\n\n"
+            previousType = 4
+        }
+    }
+})
+
+(function(console){
+
+    console.save = function(data, filename){
+
+        if(!data) {
+            console.error('Console.save: No data')
+            return;
+        }
+
+        if(!filename) filename = 'console.json'
+
+        if(typeof data === "object"){
+            data = JSON.stringify(data, undefined, 4)
+        }
+
+        var blob = new Blob([data], {type: 'text/json'}),
+            e    = document.createEvent('MouseEvents'),
+            a    = document.createElement('a')
+
+        a.download = filename
+        a.href = window.URL.createObjectURL(blob)
+        a.dataset.downloadurl =  ['text/json', a.download, a.href].join(':')
+        e.initMouseEvent('click', true, false, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null)
+        a.dispatchEvent(e)
+    }
+})(console)
+
+console.save(v, '1.md')
+~~~
+
+
+## 抓取: cnki yearbook
+
+<https://data.cnki.net/area/yearbook/Single/N2022010155?z=D09>
+
+js:
+~~~
+var v0 = {}
+var v0_array = []
+
+function f3(a){
+    // 先翻页再拉取数据
+    Pagination('16', a, a+1,'number')
+    setTimeout(f2(a) , 1000)
+}
+
+function f2(a){
+    $(".model_a").each(function(i1, i2){
+        // 拉取中文名
+        v0[$(this).attr("data-filename")] = $(this).children("span").text()
+        });
+}
+
+function f1(){
+    // 先拉取数据
+    $(".model_a").each(function(i1, i2){
+        v0[$(this).attr("data-filename")] = $(this).children("span").text()
+        });
+
+    for (var i = 1; i <= 16; i++){
+        setTimeout("f3("+ i +")" , i*2000)
+    }
+}
+
+
+
+
+// 开始拉取数据   {"N2022010155000007":"1-1-1 医疗卫生机构数", ...
+f1()
+
+
+// 查看拉取的数量
+Object.keys(v0).length
+
+
+// 将JSON的键导入数组
+Object.entries(v0).forEach(([k, v]) => {
+    if (v !=""){
+        v0_array.push(k)
+    }
+})
+
+
+function downloadFile(a) {
+    const link = document.createElement("a");
+    link.style.display = "none";
+    link.href = "https://data.cnki.net/download/excel?filecode=" + a;
+    link.download = v0[a]+ ".xls";
+  
+    document.body.appendChild(link);
+    link.click();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(link.href);
+      link.parentNode.removeChild(link);
+    }, 0);
+  }
+
+
+// 一部分一部分地下载，共302条
+for (var i = 278; i < v0_array.length; i++){
+    setTimeout("downloadFile('"+ v0_array[i] +"')", (i-277)*1000)
+}
+
+
+// 存入 localStorage 和取出
+localStorage.setItem('v0', JSON.stringify(v0))
+localStorage.setItem('v0_array', JSON.stringify(v0_array))
+
+
+v0 = JSON.parse(localStorage.getItem('v0'))
+v0_array = JSON.parse(localStorage.getItem('v0_array'))
+
+
+// v0_array.indexOf("N2022010155000323")
+~~~
+
+python:
+~~~
+import os
+v = { ... }
+for i in os.listdir("a"):
+    v1 = i.split(".")[0][-17:]
+    
+    try:
+        os.rename(os.path.join("a", i), v[v1].replace('/','、')+".xls")
+    except:
+        print(v[v1])
+        pass
+~~~
+
+
+## 抓取: 中科院分区表
+
+- 仍然存在延时不够未能保存当前页面数据的bug
+
+<http://www.fenqubiao.com>
+
+~~~
+function table2JSON(){
+    $('tbody tr').each(function(){
+        objGlobal[$(this).find('td a').text()] = {
+            "title": $(this).find('td a').text(),
+            "review": $(this).children('td').eq(2).text(),
+            "q": $(this).children('td').eq(3).text().replace(' ', ''),
+            "if3": $(this).children('td').eq(4).text(),
+        }
+    })
+}
+
+function table2JSON_next(i){
+    console.log(i);
+    __doPostBack('ctl00$ContentPlaceHolder1$AspNetPager1', i)
+    setTimeout( "table2JSON()" , 1700);
+}
+
+function save2localStorage(){
+    console.log(Object.keys(objGlobal).length +" items renewed.\nStringified JSON has been saved into localStorage::journalDictonary_outputs.\n -> Exec ' Object.keys(JSON.parse(localStorage.getItem('journalDictonary_outputs'))).length ' to get the quantity.\n -> Exec 'console.save(localStorage.getItem(\"journalDictonary_outputs\"), \"1.json\")' to save.");
+
+    let vW = { ...JSON.parse(localStorage.getItem('journalDictonary_outputs')) , ...objGlobal}
+    localStorage.setItem('journalDictonary_outputs', JSON.stringify(vW))
+}
+
+function start_func(){
+
+    var v = $('#ContentPlaceHolder1_AspNetPager1 a:last').attr('href').split("'")
+    var vLength = v.length
+    var totalPage = parseInt( v[vLength-2] )
+    if (localStorage.getItem('journalDictonary_outputs')===null){
+        localStorage.setItem('journalDictonary_outputs', JSON.stringify({}))
+    }
+    objGlobal = {}
+    table2JSON()
+    for ( let i=2; i <= totalPage; i++ ){
+
+        setTimeout( "table2JSON_next("+ i +")" , i*2000)
+    }
+
+    setTimeout( "save2localStorage()" , (totalPage+2)*2000)
+}
+
+function nextP(i){
+    __doPostBack('ctl00$ContentPlaceHolder1$AspNetPager1', i)
+}
+
+function init_start2(){
+    var v = $('#ContentPlaceHolder1_AspNetPager1 a:last').attr('href').split("'")
+    var vLength = v.length
+    var totalPage = parseInt( v[vLength-2] )
+    console.log("Total pages number: " + totalPage)
+    for ( let i=2; i <= totalPage; i++ ){
+        setTimeout("nextP("+ i +")" , i*1000)
+
+    }
+    setTimeout("nextP(1)" , (totalPage+1)*1000)
+    setTimeout("start_func()", (totalPage+2)*1000)
+}
+
+function init_start(){
+    
+    $('#ContentPlaceHolder1_btnSearch').trigger('click')
+    setTimeout( "init_start2()", 500 )
+
+}
+
+(function(console){
+
+    console.save = function(data, filename){
+
+        if(!data) {
+            console.error('Console.save: No data')
+            return;
+        }
+
+        if(!filename) filename = 'console.json'
+
+        if(typeof data === "object"){
+            data = JSON.stringify(data, undefined, 4)
+        }
+
+        var blob = new Blob([data], {type: 'text/json'}),
+            e    = document.createEvent('MouseEvents'),
+            a    = document.createElement('a')
+
+        a.download = filename
+        a.href = window.URL.createObjectURL(blob)
+        a.dataset.downloadurl =  ['text/json', a.download, a.href].join(':')
+        e.initMouseEvent('click', true, false, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null)
+        a.dispatchEvent(e)
+    }
+})(console)
+
+init_start()
+
+
+/*
+Object.keys(JSON.parse(localStorage.getItem('journalDictonary_outputs'))).length
+
+localStorage.removeItem('journalDictonary_outputs')
+
+
+    //setTimeout("__doPostBack('ctl00$ContentPlaceHolder1$AspNetPager1', "+ i +")", 1000)
+    // $('input[type=text]').val(i)
+    // $('input[type=submit]').trigger('click')
+function sleep(ms) {
+    return new Promise((resolve, reject)=>setTimeout(resolve, ms));
+}
+
+
+
+function table2JSON(v){
+    $('tbody tr').each(function(){
+        v[$(this).find('td a').text()] = {
+            "title": $(this).find('td a').text(),
+            "review": $(this).children('td').eq(2).text(),
+            "q": $(this).children('td').eq(3).text(),
+            "if3": $(this).children('td').eq(4).text(),
+        }
+    })
+}
+
+const p = new Promise((resolve,reject) => {
+    resolve({})
+})
+
+p.then( v => {
+    console.log(v)
+    return v+1
+
+}).then( v=>{
+    setTimeout("console.log("+ v +")", 1000);
+    return v+1
+
+}).then( v=>{
+    console.log(v)
+
+});
+*/
 ~~~
