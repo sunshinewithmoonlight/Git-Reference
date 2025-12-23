@@ -1266,6 +1266,19 @@ npm config set registry https://registry.npm.taobao.org/
 重启
 
 
+## OpenWrt: 开启 WAN 口远程访问 LuCI
+
+允许从外网访问路由器管理界面。
+
+关闭 RFC1918 过滤（允许非私有 IP 访问）：
+
+	ssh -o StrictHostKeyChecking=no root@192.168.1.1 "uci set uhttpd.main.rfc1918_filter='0' && uci commit uhttpd && /etc/init.d/uhttpd restart"
+
+添加防火墙规则，放行 WAN 口 80/443 端口：
+
+	ssh -o StrictHostKeyChecking=no root@192.168.1.1 "uci add firewall rule && uci set firewall.@rule[-1].name='Allow-LuCI-WAN' && uci set firewall.@rule[-1].src='wan' && uci set firewall.@rule[-1].proto='tcp' && uci set firewall.@rule[-1].dest_port='80 443' && uci set firewall.@rule[-1].target='ACCEPT' && uci commit firewall && /etc/init.d/firewall restart"
+
+
 ## PDF：去水印
 
 <https://ghostscript.com/releases/gsdnld.html>
