@@ -1232,6 +1232,21 @@ sudo defaults write /Library/Preferences/com.apple.loginwindow SHOWOTHERUSERS_MA
 ```
 
 
+## MacOS: 移除应用隔离属性
+
+对于从互联网下载的应用，macOS 会添加隔离属性（quarantine attribute）。如果应用无法打开，可以尝试移除该属性：
+
+```
+xattr -d com.apple.quarantine ...
+```
+
+如果需要递归移除整个应用包内的隔离属性：
+
+```
+xattr -rd com.apple.quarantine ...
+```
+
+
 ## Magisk
 
 <https://topjohnwu.github.io/Magisk/guides.html>
