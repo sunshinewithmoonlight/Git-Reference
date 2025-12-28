@@ -1416,6 +1416,45 @@ ssh -o StrictHostKeyChecking=no root@192.168.1.1 "uci add firewall rule && uci s
 ```
 
 
+## OpenWrt: 雷神加速器插件
+
+非官方教程
+
+下载 openwrt 原版固件，nanopi R5s 下载地址：
+<https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r5s>
+
+启动后 ssh 连接并安装依赖：
+
+```
+ssh root@192.168.1.1
+
+opkg update
+opkg install libpcap iptables kmod-ipt-nat iptables-mod-tproxy kmod-ipt-tproxy ipset curl luci-app-upnp
+opkg install luci-i18n-base-zh-cn
+reboot
+```
+
+重启后在 LuCI 中勾选 "Start service" 启用 UPNP，保存并应用。
+
+安装雷神插件（可多执行几次）：
+
+```
+ssh root@192.168.1.1
+
+cd /tmp
+sh -c "$(curl -fsSL http://119.3.40.126/router_plugin/plugin_install.sh)"
+```
+
+避免不出现"雷神加速器"标签页：
+
+```
+opkg install luci-compat
+reboot
+```
+
+重启后手动关闭再手动启动加速服务，手机端点击"安装"即可跳转到选择加速游戏界面。
+
+
 ## PDF：去水印
 
 <https://ghostscript.com/releases/gsdnld.html>
