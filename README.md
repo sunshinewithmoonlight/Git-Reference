@@ -414,6 +414,14 @@ end run
 打开扩展程序页面，选中右上方开发人员模式复选框，点击载入正在开发的扩展程序，选中刚刚解压出来的文件夹。
 
 
+## Clash Verge: Fedora Wayland 白屏修复
+
+```
+sudo dnf install webkit2gtk4.1
+sudo sed -i 's/Exec=clash-verge/Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 clash-verge/' "$(find /usr/share/applications -iname '*clash*')"
+```
+
+
 ## Fedora：Code Server
 
 ```
@@ -657,6 +665,24 @@ jupyter-lab
 
 // 中文
 pip install https://jfds-1252952517.cos.ap-chengdu.myqcloud.com/jupyterhub/jupyterlab_language_pack_zh_CN-0.0.1.dev0-py2.py3-none-any.whl
+```
+
+
+## Kiro: Fedora Desktop
+
+```
+cat > ~/.local/share/applications/kiro-visible.desktop << 'EOF'
+[Desktop Entry]
+Type=Application
+Name=Kiro
+Comment=Kiro IDE
+Exec=~/path/to/Kiro/kiro %F
+Icon=~/path/to/Kiro/resources/app/out/media/code-icon.svg
+Terminal=false
+StartupNotify=true
+StartupWMClass=Kiro
+Categories=Development;IDE;
+EOF
 ```
 
 
