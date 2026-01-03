@@ -15,10 +15,15 @@ TARGET_CHANNEL=""
 TARGET_ESSID=""
 OUTPUT_DIR="./captures"
 CAPTURE_FILE=""
-DEAUTH_COUNT=3
+DEAUTH_COUNT=5
 TIMEOUT=120
+CLEANUP_DONE=false
 
 cleanup() {
+    # 防止重复执行
+    [ "$CLEANUP_DONE" = true ] && return
+    CLEANUP_DONE=true
+    
     echo -e "\n${YELLOW}[*] 清理中...${NC}"
     pkill -9 airodump-ng 2>/dev/null
     pkill -9 aireplay-ng 2>/dev/null
@@ -26,6 +31,8 @@ cleanup() {
         airmon-ng stop "$MON_INTERFACE" &>/dev/null
     fi
     tput cnorm 2>/dev/null
+    echo -e "${YELLOW}[*] 恢复 NetworkManager...${NC}"
+    sudo systemctl start NetworkManager 2>/dev/null
     echo -e "${GREEN}[+] 清理完成${NC}"
     exit 0
 }

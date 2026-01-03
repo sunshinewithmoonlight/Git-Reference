@@ -1908,6 +1908,13 @@ rm ~/id_rsa.pub
 ```
 
 
+## 华为路由器 TC7001 中继 WiFi 切换
+
+脚本位置: `Scripts/wifi_huawei_TC7001_repeater_api.py`
+
+纯 API 方式切换华为路由器 TC7001 的中继 WiFi，无需浏览器。
+
+
 ## 在线工具: 解压
 
 <https://extract.me/>
@@ -2287,3 +2294,37 @@ p.then( v => {
 });
 */
 ```
+
+
+### 使用方法
+
+```bash
+# 安装依赖
+pip install requests pycryptodome -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# 自动切换到信号最强的已知 WiFi
+python wifi_huawei_TC7001_repeater_api.py
+
+# 手动选择
+python wifi_huawei_TC7001_repeater_api.py --manual
+
+# 指定目标
+python wifi_huawei_TC7001_repeater_api.py --target "WiFi名称"
+```
+
+
+### 关键技术点
+
+**认证方式**: SCRAM-SHA-256
+- 使用 PBKDF2 派生密钥
+- HMAC-SHA256 生成 client proof
+
+**WiFi 密码加密**: RSA-OAEP (非标准 RSA PKCS1_v1_5)
+- 路由器前端 `Vue.$util.enc` 使用 RSA-OAEP + SHA1
+- 密码先 Base64 编码，再按 214 字节分块加密
+- 使用 `pycryptodome` 的 `PKCS1_OAEP` 实现
+
+
+### 已知 WiFi 配置
+
+在脚本中的 `KNOWN_WIFI` 字典添加 WiFi 名称和密码。
