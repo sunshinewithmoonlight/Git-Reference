@@ -151,6 +151,40 @@ ibus restart
 
 ---
 
+## ESP32 / MicroPython
+
+### esp32c3-ip-monitor/
+ESP32-C3 公网 IP 监控器，配合 72x40 OLED 屏幕使用。
+
+**功能：**
+- 启动自动连接 WiFi
+- 获取公网 IP 并显示在 OLED 屏幕上（3 秒后关屏）
+- 按 BOOT 键唤醒屏幕显示 IP
+- 每 10 分钟检测 IP 变动，变动时推送通知
+- 推送失败自动重试（最多 5 次，间隔 1 分钟）
+
+**文件：**
+- `boot.py` - WiFi 自动连接（需修改 SSID 和密码）
+- `main.py` - 主程序
+
+**烧录 MicroPython：**
+```bash
+esptool.py --chip esp32c3 --port /dev/cu.usbmodem* erase_flash
+esptool.py --chip esp32c3 --port /dev/cu.usbmodem* write_flash -z 0x0 ESP32_GENERIC_C3-*.bin
+```
+
+**上传代码：**
+```bash
+mpremote connect /dev/cu.usbmodem* cp boot.py :boot.py
+mpremote connect /dev/cu.usbmodem* cp main.py :main.py
+```
+
+**硬件：** ESP32-C3 + SSD1306 OLED (I2C: SCL=6, SDA=5)
+
+**依赖：** `esptool`, `mpremote`
+
+---
+
 ## 浏览器脚本
 
 ### 小红书下载视频.js
