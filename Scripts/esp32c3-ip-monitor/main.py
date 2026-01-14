@@ -70,6 +70,19 @@ def get_public_ip():
     except:
         return None
 
+def read_last_ip():
+    """读取上次推送的IP"""
+    try:
+        with open("last_ip.txt", "r") as f:
+            return f.read().strip()
+    except:
+        return None
+
+def save_last_ip(ip):
+    """保存已推送的IP"""
+    with open("last_ip.txt", "w") as f:
+        f.write(ip)
+
 def push_message(ip):
     """推送IP消息，失败重试最多5次，间隔1分钟"""
     url = "http://api.chuckfang.com/test1221/IP%E5%8F%98%E5%8A%A8%E9%80%9A%E7%9F%A5/" + ip
@@ -109,12 +122,16 @@ oled.show()
 
 time.sleep(2)
 current_ip = get_public_ip()
+last_pushed_ip = read_last_ip()
 
 if current_ip:
     show_ip(oled, current_ip)
     time.sleep(3)
     oled.display_off()
-    push_message(current_ip)
+    # 只有IP与上次推送的不同时才推送
+    if current_ip != last_pushed_ip:
+        if push_message(current_ip):
+            save_last_ip(current_ip)
 else:
     oled.fill(0)
     oled.text("Failed", 0, 0)
@@ -148,7 +165,8 @@ while True:
         new_ip = get_public_ip()
         if new_ip and new_ip != current_ip:
             current_ip = new_ip
-            push_message(current_ip)
+            if push_message(current_ip):
+                save_last_ip(current_ip)
         last_check = time.time()
     
     time.sleep(0.1)
