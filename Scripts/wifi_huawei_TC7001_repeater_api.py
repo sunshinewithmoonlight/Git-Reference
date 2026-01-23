@@ -265,12 +265,30 @@ def main():
     
     # 扫描WiFi
     sorted_nets = []
-    for attempt in range(5):
+    found_ssids = set()
+    additional_scans = 0
+    max_additional_scans = 2
+    
+    for attempt in range(7):  # 最多7次：5次初始 + 2次额外
         networks = router.scan_wifi()
         known_nets = [net for net in networks if net.get('WifiSsid', '') in KNOWN_WIFI]
-        if len(known_nets) >= 2:
+        current_ssids = {net.get('WifiSsid', '') for net in known_nets}
+        
+        # 检查是否有新的WiFi
+        new_ssids = current_ssids - found_ssids
+        if new_ssids:
+            found_ssids.update(new_ssids)
             sorted_nets = display_networks(networks, current_ssid)
-            break
+            print(f"[发现 {len(found_ssids)} 个已知WiFi]")
+        
+        # 如果找到至少2个，开始额外扫描计数
+        if len(found_ssids) >= 2:
+            if additional_scans < max_additional_scans:
+                additional_scans += 1
+                print(f"继续扫描中... ({additional_scans}/{max_additional_scans})", end="\r", flush=True)
+            else:
+                print(f"\n扫描完成，共发现 {len(found_ssids)} 个已知WiFi")
+                break
     
     if not sorted_nets:
         print("[!] 未找到足够的已知WiFi")
