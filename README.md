@@ -1,4 +1,4 @@
-## ADB: extract apk
+## ADB：extract apk
 
 ```
 adb shell pm list
@@ -7,7 +7,7 @@ adb pull ... .
 ```
 
 
-## ADB: input
+## ADB：input
 参考: <https://blog.bihe0832.com/adb-shell-input.html>
 ```
 adb shell input tap <x> <y> (Default: touchscreen)
@@ -18,7 +18,7 @@ adb shell input roll <dx> <dy> (Default: trackball)
 ```
 
 
-## ADB: net
+## ADB：net
 
 方法1: 数据线连接后电脑端
 
@@ -39,7 +39,7 @@ adb connect ...:5555
 ```
 
 
-## ADB: screencap
+## ADB：screencap
 
 参考: <https://www.jianshu.com/p/9a6d77ff50a8?tdsourcetag=s_pctim_aiomsg>
 
@@ -71,7 +71,7 @@ rem adb shell rm /sdcard/screenshot.png
 ```
 
 
-## ADB: uiautomator2: initialze
+## ADB：uiautomator2：initialze
 
 ```
 pip3 install --pre --upgrade uiautomator2 weditor
@@ -147,7 +147,7 @@ done
 ```
 
 
-## Android Studio: "Plugin with id 'kotlin-android' not found"
+## Android Studio："Plugin with id 'kotlin-android' not found"
 
 当你的使用Kotlin编写的android项目中出现Plugin with id 'kotlin-android' not found.
 
@@ -160,7 +160,7 @@ classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
 ```
 
 
-## Android Studio: ConstraintLayout: initialze
+## Android Studio：ConstraintLayout：initialze
 
 参考: 
 <https://developer.android.com/training/constraint-layout/index.html>
@@ -178,7 +178,7 @@ repositories {
 ```
 
 
-## Android Studio: jcenter: faster
+## Android Studio：jcenter：faster
 
 参考: <https://maven.aliyun.com/mvn/view>
 
@@ -193,12 +193,12 @@ repositories {
 ```
 
 
-## Android: Adb
+## Android：Adb
 
 <https://developer.android.google.cn/studio/releases/platform-tools#downloads>
 
 
-## Android: Adb server
+## Android：Adb server
 
 <https://github.com/Nethesh/Termux-ADB/blob/master/README.md>
 
@@ -216,7 +216,7 @@ apt update && apt install wget && wget https://github.com/MasterDevX/Termux-ADB/
 ```
 
 
-## Android: Google Play: Certificated
+## Android：Google Play：Certificated
 
 termux::
 
@@ -233,7 +233,7 @@ sudo sqlite3 /data/data/com.google.android.gsf/databases/gservices.db "select * 
 继续重新打开谷歌Play
 
 
-## Android: Termux: CodeServer
+## Android：Termux：CodeServer
 
 ```
 pkg install -y python nodejs-lts vim
@@ -244,7 +244,7 @@ code-server --bind-addr 0.0.0.0:8080 --disable-telemetry --auth none
 ```
 
 
-## Android: Termux: bashrc
+## Android：Termux：bashrc
 
 ```
 vim .bashrc
@@ -287,7 +287,7 @@ export SECRET_KEY_3gy6=
 ```
 
 
-## Android: Termux: button
+## Android：Termux：button
 
 ```
 mkdir .termux
@@ -300,7 +300,7 @@ extra-keys = [ \
 ```
 
 
-## Android: Termux: pkg: initialze
+## Android：Termux：pkg：initialze
 
 ```
 sed -i 's@^\(deb.*stable main\)$@#\1\ndeb https://mirrors.tuna.tsinghua.edu.cn/termux/termux-packages-24 stable main@' $PREFIX/etc/apt/sources.list
@@ -311,21 +311,21 @@ pkg install vim python git
 ```
 
 
-## Android: Twrp: boot.img 备份
+## Android：Twrp：boot.img 备份
 
 ```
 dd if=/dev/block/bootdevice/by-name/boot of=/sdcard/boot.img
 ```
 
 
-## Android: Wifi: low latency
+## Android：Wifi：low latency
 
 ```
 sudo cmd wifi force-low-latency-mode enabled
 ```
 
 
-## Android: Xiaomi: update
+## Android：Xiaomi：update
 
 <http://www.miui.com/shuaji-393.html>  
 <https://xiaomirom.com/rom/redmi-note-9-4g-9t-lime-china-fastboot-recovery-rom/>  
@@ -405,116 +405,13 @@ end run
 ```
 
 
-## Chrome: 扩展
+## Chrome：扩展
 
 <https://crxdl.com/>
 
 将下载来的文件后缀名 *.crx 改成 *.rar，解压这个压缩文件得到一个文件夹。
 如果解压出的文件夹中有"\_metadata"，将前面的"\_"去掉，否则无法加载。
 打开扩展程序页面，选中右上方开发人员模式复选框，点击载入正在开发的扩展程序，选中刚刚解压出来的文件夹。
-
-
-## Clash Verge: Fedora Wayland 白屏修复
-
-```
-sudo dnf install webkit2gtk4.1
-sudo sed -i 's/Exec=clash-verge/Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 clash-verge/' "$(find /usr/share/applications -iname '*clash*')"
-```
-
-
-## Fedora：Code Server
-
-```
-curl -fsSL https://code-server.dev/install.sh | sh -s
-```
-
-
-## Fedora：Gnome: Desktop
-
-```
-vim ~/.local/share/applications/Clash.desktop
-
-[Desktop Entry]
-Exec=/home/shine/.runtime/Clash/cfw
-Icon=/home/shine/.runtime/Clash/Clash_Logo.png
-Name=Clash
-NoDisplay=false
-StartupNotify=true
-Type=Application
-```
-
-
-## Ffmpeg: compress
-
-```
-import os
-
-for i in os.listdir():
-    os.system('ffmpeg -y -i "%s" -vcodec h264 -acodec aac  "/Users/shine/Desktop/%s"' %(i, i))
-```
-
-
-## Ffmpeg: cut
-
-```
-ffmpeg -ss 00:01:00 -i ...mp4 -o 00:02:00 -c copy o.mp4
-```
-
-
-## Ffmpeg: flac:m4a
-
-```
-ffmpeg -i ... -c:a alac -c:v copy ...
-```
-
-```
-#!/bin/zsh
-
-DIRECTORY=$1
-
-for filename in "$DIRECTORY"/*.flac
-do
-  ffmpeg -i "$filename" -c:a alac -c:v copy "${filename%.*}.m4a"
-done
-```
-
-
-## Ffmpeg: mp4:aac
-
-```
-import os
-import shlex
-
-def extract_audio(folder_path):
-    # 获取文件夹中所有的视频文件
-    videos = [os.path.join(folder_path, f) for f in os.listdir(folder_path) if f.endswith(('.mp4', '.mkv', '.avi', '.mov', '.flv'))]
-    
-    # 遍历每个视频文件并提取音频
-    for video in videos:
-        # 使用 ffmpeg 提取音频
-        output_file = os.path.splitext(video)[0] + '.aac'
-        os.system(f"ffmpeg -i {shlex.quote(video)} -vn -acodec copy {output_file}")
-        
-    print('音频提取完成！')
-
-if __name__ == '__main__':
-    folder_path = input('请输入文件夹路径：')
-    extract_audio(folder_path)
-```
-
-
-## Ffmpeg: 下载m3u8
-
-```
-ffmpeg -i https...m3u8 -c copy -bsf:a aac_adtstoasc o.mp4
-```
-
-
-## Ffmpeg: 抽帧
-
-```
-ffmpeg -i file.mpg -r 1/1 $filename%03d.bmp
-```
 
 
 ## Git
@@ -538,12 +435,7 @@ git push origin master --force
 ```
 
 
-## Git: GitHub
-
-<https://d.serctl.com/?dl_start>
-
-
-## Git: GitHub: hosts
+## Git：GitHub：hosts
 
 ```
 192.30.253.112 github.com
@@ -552,7 +444,7 @@ git push origin master --force
 ```
 
 
-## Git: erase
+## Git：erase
 
 ```
 git checkout --orphan latest_branch
@@ -565,7 +457,7 @@ git push --set-upstream origin master
 ```
 
 
-## Git: exact ditectory
+## Git：exact ditectory
 
 ```
 // 初始化空库
@@ -588,7 +480,7 @@ $ git pull origin master
 ```
 
 
-## Git: roll back
+## Git：roll back
 
 ```
 // 回到上个版本: 
@@ -604,7 +496,7 @@ git push origin HEAD --force
 ```
 
 
-## Golang: initialze
+## Golang：initialze
 
 ```
 export GO111MODULE=on
@@ -613,7 +505,7 @@ export GOPROXY=https://mirrors.aliyun.com/goproxy/
 ```
 
 
-## IOS: PUBG
+## IOS：PUBG
 
 关闭查找iPhone
 
@@ -668,7 +560,7 @@ pip install https://jfds-1252952517.cos.ap-chengdu.myqcloud.com/jupyterhub/jupyt
 ```
 
 
-## Kiro: Fedora Desktop
+## Kiro：Fedora Desktop
 
 ```
 cat > ~/.local/share/applications/kiro-visible.desktop << 'EOF'
@@ -686,7 +578,7 @@ EOF
 ```
 
 
-## Linux: Arch
+## Linux：Arch
 
 下载位置: <https://mirrors.tuna.tsinghua.edu.cn/ArchLinux/iso/latest/>
 
@@ -754,7 +646,7 @@ EOF
 ```
 
 
-## Linux: Arch: Chinese display
+## Linux：Arch：Chinese display
 
 ```
 sudo vim /etc/locale.gen
@@ -765,7 +657,7 @@ sudo pacman -Ss font chinese
 ```
 
 
-## Linux: Arch: Chinese input method
+## Linux：Arch：Chinese input method
 
 ```
 sudo pacman -Sy fcitx-configtool fcitx-gtk2 fcitx-gtk3 fcitx-qt4 fcitx-qt5 fcitx-sogoupinyin
@@ -780,7 +672,7 @@ sudo vim /etc/profile
 ```
 
 
-## Linux: Arch: EasyConnect
+## Linux：Arch：EasyConnect
 
 ```
 yay -S easyconnect
@@ -797,7 +689,7 @@ sudo /usr/share/sangfor/EasyConnect/resources/shell/sslservice.sh
 ```
 
 
-## Linux: Arch: Grub: time
+## Linux：Arch：Grub：timeout
 
 ```
 sudo vim /etc/default/grub
@@ -808,14 +700,14 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 
-## Linux: Arch: Pacman: "error: failed to update core (unable to lock database)"
+## Linux：Arch：Pacman："error：failed to update core (unable to lock database)"
 
 ```
 rm -f /var/lib/pacman/db.lck
 ```
 
 
-## Linux: Arch: Pacman: initialze
+## Linux：Arch：Pacman：initialze
 
 ```
 echo [multilib]>> /etc/pacman.conf
@@ -843,7 +735,7 @@ sudo pacman-mirrors -i -c China -m rank
 ```
 
 
-## Linux: Arch: Pacman: install zst
+## Linux：Arch：Pacman：install zst
 
 ```
 su
@@ -855,14 +747,14 @@ cp ... / -r
 ```
 
 
-## Linux: Arch: Pacman: overwrite
+## Linux：Arch：Pacman：overwrite
 
 ```
 sudo pacman -S --overwrite '*' ...
 ```
 
 
-## Linux: Arch: Swap
+## Linux：Arch：Swap
 
 <https://wiki.archlinux.org/index.php/Swap>
 
@@ -877,7 +769,7 @@ echo /swapfile none swap defaults 0 0 >> /etc/fstab
 ```
 
 
-## Linux: Arch: TTY: Mouse
+## Linux：Arch：TTY：Mouse
 
 gpm必须使用多个参数启动，参数在/etc/conf.d/gpm文件中指定。
 
@@ -899,7 +791,7 @@ systemctl restart gpm
 ```
 
 
-## Linux: Arch: TTY: auto login as root
+## Linux：Arch：TTY：auto login as root
 
 ```
 sudo vim /usr/lib/systemd/system/getty@.service
@@ -910,7 +802,7 @@ sudo vim /usr/lib/systemd/system/getty@.service
 ```
 
 
-## Linux: Arch: TTY: font size
+## Linux：Arch：TTY：font size
 
 参考: 
 <https://wiki.ArchLinux.org/index.php/Linux_console#Fonts>
@@ -923,7 +815,7 @@ echo "setfont ter-c22b.psf"> ~/.bash_profile
 ```
 
 
-## Linux: Arch: TencentCloud
+## Linux：Arch：TencentCloud
 
 ```
 su
@@ -1028,7 +920,7 @@ vncserver :1
 ```
 
 
-## Linux: Arch: User: add 
+## Linux：Arch：User：add 
 
 ```
 su
@@ -1037,21 +929,21 @@ passwd arch
 ```
 
 
-## Linux: Arch: User: switch
+## Linux：Arch：User：switch
 
 ```
 # su arch
 ```
 
 
-## Linux: Arch: clean pkg cache
+## Linux：Arch：clean pkg cache
 
 ```
 sudo rm /var/cache/pacman/pkg/*
 ```
 
 
-## Linux: Arch: ignore GPG key
+## Linux：Arch：ignore GPG key
 
 ```
 vim /etc/pacman.conf
@@ -1061,7 +953,7 @@ rm -rf /etc/pacman.d/gunpg
 ```
 
 
-## Linux: Arch: package history
+## Linux：Arch：package history
  
 ```
 vim /var/log/pacman.log
@@ -1074,7 +966,20 @@ pacman -Qe
 ```
 
 
-## Linux: Arch: proxy
+## Linux：Arch：pacman 卸载
+
+```
+sudo pacman -Rcns ...
+```
+
+删除孤包
+
+```
+sudo pacman -R $(pacman -Qdtq)
+```
+
+
+## Linux：Arch：proxy
 
 ```
 yay -S proxyman-git
@@ -1083,7 +988,7 @@ yay -S proxyman-git
 ```
 
 
-## Linux: Arch: run on start
+## Linux：Arch：run on start
 
 ```
 su
@@ -1102,7 +1007,7 @@ systemctl enable mongod.service
 ```
 
 
-## Linux: CodeServer
+## Linux：CodeServer
 
 ```
 yay -S code-server
@@ -1110,7 +1015,7 @@ PASSWORD=... code-server --bind-addr 0.0.0.0:8081
 ```
 
 
-## Linux: Debian: sshd: disable root login
+## Linux：Debian：sshd：disable root login
 
 禁止 Root 用户通过 SSH 登陆
 
@@ -1123,14 +1028,44 @@ sudo systemctl restart sshd
 ```
 
 
-## Linux: Download
+## Linux：Download
 
 ```
 axel -a -n 20 ...
 ```
 
 
-## Linux: Kernel
+## Linux：Fedora：Clash Verge 白屏修复（Wayland）
+
+```
+sudo dnf install webkit2gtk4.1
+sudo sed -i 's/Exec=clash-verge/Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 clash-verge/' "$(find /usr/share/applications -iname '*clash*')"
+```
+
+
+## Linux：Fedora：Code Server
+
+```
+curl -fsSL https://code-server.dev/install.sh | sh -s
+```
+
+
+## Linux：Fedora：Gnome：Clash
+
+```
+vim ~/.local/share/applications/Clash.desktop
+
+[Desktop Entry]
+Exec=/home/shine/.runtime/Clash/cfw
+Icon=/home/shine/.runtime/Clash/Clash_Logo.png
+Name=Clash
+NoDisplay=false
+StartupNotify=true
+Type=Application
+```
+
+
+## Linux：Kernel
  
 <http://hurlex.0xffffff.org/> 
 <http://wiki.0xffffff.org/> 
@@ -1139,21 +1074,28 @@ axel -a -n 20 ...
 <https://wiki.osdev.org/Main_Page> 
 
 
-## Linux: archive: zip multipart
+## Linux：Path
+
+```
+export PATH="$PATH:/...
+```
+
+
+## Linux：archive：zip multipart
 
 ```
 zip -r -s 1g output.zip ...
 ```
 
 
-## Linux: file size
+## Linux：file size
 
 ```
 du -hs $(ls -A)
 ```
 
 
-## Linux: rar
+## Linux：rar
 
 解压
 
@@ -1162,7 +1104,7 @@ unrar e ...rar ./dir/
 ```
 
 
-## Linux: screen
+## Linux：screen
 
 新建
 
@@ -1201,84 +1143,9 @@ screen -XS ... kill
 <https://www.luckypatchers.com>
 
 
-## MacOS: Brew
-
-<https://mirrors.tuna.tsinghua.edu.cn/help/homebrew/>
-
-
-## MacOS: Console: wifi
-
-```
-networksetup -listallhardwareports
-networksetup -setairportnetwork en... ... ...
-```
-
-
-## MacOS: avoid sleep
-
-```
-su
-
-pmset -a sleep 0; pmset -a hibernatemode 0; pmset -a disablesleep 1; pmset -a displaysleep 0; pmset -a autopoweroffdelay 0; pmset -a autopoweroff 0
-
-pmset -g
-```
-
-
-## MacOS: zprofile
-
-```
-vim ~/.zprofile
-
-alias p='python3'
-alias v='vim'
-alias l='ls'
-alias r='rm -rf'
-alias rm='rm -rf'
-alias gc='git clone'
-alias gp='git pull'
-alias sl='screen -ls'
-alias ss='screen -S'
-alias s='screen -x'
-alias vv='vim ~/.zprofile'
-alias i='brew install'
-alias ir='brew uninstall'
-alias is='brew search'
-alias sshh='ssh '
-
-```
-
-
-## MacOS: 删除开机界面上的其他用户登陆选项
-
-执行如下命令后重启：
-
-```
-sudo defaults write /Library/Preferences/com.apple.loginwindow SHOWOTHERUSERS_MANAGED -bool FALSE
-```
-
-
-## MacOS: 移除应用隔离属性
-
-对于从互联网下载的应用，macOS 会添加隔离属性（quarantine attribute）。如果应用无法打开，可以尝试移除该属性：
-
-```
-xattr -d com.apple.quarantine ...
-```
-
-如果需要递归移除整个应用包内的隔离属性：
-
-```
-xattr -rd com.apple.quarantine ...
-```
-
-
 ## Magisk
 
 <https://topjohnwu.github.io/Magisk/guides.html>
-
-
-## Magisk: better
 
 ```
 sudo vim /data/adb/modules/hosts/system/build.prop
@@ -1302,7 +1169,7 @@ ro.media.enc.jpeg.quality=100
 ```
 
 
-## Markdown: Pandoc
+## Markdown：Pandoc
 
 下载地址: <https://github.com/jgm/pandoc/releases>
 arm可在Arch仓库找到。
@@ -1357,12 +1224,7 @@ vim /etc/samba/smb.conf
 ```
 
 
-## Netron
-
-<https://github.com/lutzroeder/netron/blob/master/README.md>
-
-
-## Nodejs: cjs -> exe
+## Nodejs：cjs -> exe
 
 ```
 npm i @vercel/ncc pkg -g
@@ -1372,7 +1234,7 @@ pkg .\index.cjs -t node16-win-x64
 ```
 
 
-## Nodejs: npm: initialze
+## Nodejs：npm：initialze
 
 <https://nodejs.org/en/download/>
 
@@ -1383,7 +1245,7 @@ npm config set registry https://registry.npm.taobao.org/
 ```
 
 
-## Nodejs: npm: vite: initialze
+## Nodejs：npm：vite：initialze
 
 ```
 npm create vite@latest
@@ -1393,7 +1255,7 @@ npm run dev
 ```
 
 
-## Office365: Deactivate
+## Office365：Deactivate
 
 ```
 cd C:\Program Files\Microsoft Office\Office16
@@ -1402,7 +1264,7 @@ cscript ospp.vbs /unpkey:[last five characters of product key]
 ```
 
 
-## Onedrive: 改善连接
+## Onedrive：改善连接
 
 ```
 cd %systemroot%\system32\drivers
@@ -1413,7 +1275,89 @@ sc config cldflt start=auto
 重启
 
 
-## OpenWrt: 开启 WAN 口远程访问 LuCI
+## OpenWrt：PS5 远程游玩端口转发
+
+- 设置 mac 的静态 IP 映射
+
+  ```bash
+  uci add dhcp host
+  uci set dhcp.@host[-1].mac='90:47:48:10:86:bc'
+  uci set dhcp.@host[-1].ip='192.168.1.5'
+  uci set dhcp.@host[-1].name='PS5'
+  uci commit dhcp
+  /etc/init.d/dnsmasq restart
+  ```
+
+- 端口转发 TCP/UDP 9295; UDP 9296, 9297, 9302
+
+  ```bash
+  OPENWRT_HOST="192.168.1.1"
+  uci add firewall redirect
+  uci set firewall.@redirect[-1].name='PS5-9295-TCP'
+  uci set firewall.@redirect[-1].src='wan'
+  uci set firewall.@redirect[-1].src_dport='9295'
+  uci set firewall.@redirect[-1].dest='lan'
+  uci set firewall.@redirect[-1].dest_ip='${PS5_IP}'
+  uci set firewall.@redirect[-1].dest_port='9295'
+  uci set firewall.@redirect[-1].proto='tcp'
+  uci set firewall.@redirect[-1].target='DNAT'
+  "
+
+  ssh -o StrictHostKeyChecking=no root@${OPENWRT_HOST} "
+  uci add firewall redirect
+  uci set firewall.@redirect[-1].name='PS5-9295-UDP'
+  uci set firewall.@redirect[-1].src='wan'
+  uci set firewall.@redirect[-1].src_dport='9295'
+  uci set firewall.@redirect[-1].dest='lan'
+  uci set firewall.@redirect[-1].dest_ip='${PS5_IP}'
+  uci set firewall.@redirect[-1].dest_port='9295'
+  uci set firewall.@redirect[-1].proto='udp'
+  uci set firewall.@redirect[-1].target='DNAT'
+  "
+
+  ssh -o StrictHostKeyChecking=no root@${OPENWRT_HOST} "
+  uci add firewall redirect
+  uci set firewall.@redirect[-1].name='PS5-9296-UDP'
+  uci set firewall.@redirect[-1].src='wan'
+  uci set firewall.@redirect[-1].src_dport='9296'
+  uci set firewall.@redirect[-1].dest='lan'
+  uci set firewall.@redirect[-1].dest_ip='${PS5_IP}'
+  uci set firewall.@redirect[-1].dest_port='9296'
+  uci set firewall.@redirect[-1].proto='udp'
+  uci set firewall.@redirect[-1].target='DNAT'
+  "
+
+  ssh -o StrictHostKeyChecking=no root@${OPENWRT_HOST} "
+  uci add firewall redirect
+  uci set firewall.@redirect[-1].name='PS5-9297-UDP'
+  uci set firewall.@redirect[-1].src='wan'
+  uci set firewall.@redirect[-1].src_dport='9297'
+  uci set firewall.@redirect[-1].dest='lan'
+  uci set firewall.@redirect[-1].dest_ip='${PS5_IP}'
+  uci set firewall.@redirect[-1].dest_port='9297'
+  uci set firewall.@redirect[-1].proto='udp'
+  uci set firewall.@redirect[-1].target='DNAT'
+  "
+
+  ssh -o StrictHostKeyChecking=no root@${OPENWRT_HOST} "
+  uci add firewall redirect
+  uci set firewall.@redirect[-1].name='PS5-9302-UDP'
+  uci set firewall.@redirect[-1].src='wan'
+  uci set firewall.@redirect[-1].src_dport='9302'
+  uci set firewall.@redirect[-1].dest='lan'
+  uci set firewall.@redirect[-1].dest_ip='${PS5_IP}'
+  uci set firewall.@redirect[-1].dest_port='9302'
+  uci set firewall.@redirect[-1].proto='udp'
+  uci set firewall.@redirect[-1].target='DNAT'
+  "
+
+  # 应用更改
+  uci commit firewall
+  /etc/init.d/firewall restart
+  ```
+
+
+## OpenWrt：开启 WAN 口远程访问 LuCI（不建议）
 
 允许从外网访问路由器管理界面。
 
@@ -1442,7 +1386,7 @@ ssh -o StrictHostKeyChecking=no root@192.168.1.1 "uci add firewall rule && uci s
 ```
 
 
-## OpenWrt: 雷神加速器插件
+## OpenWrt：雷神加速器插件（过时）
 
 非官方教程
 
@@ -1490,34 +1434,14 @@ gswin64c -o ... -sDEVICE=pdfwrite -dFILTERVECTOR ...
 ```
 
 
-## Pacman: Remove
-
-```
-sudo pacman -Rcns ...
-```
-
-删除孤包
-
-```
-sudo pacman -R $(pacman -Qdtq)
-```
-
-
-## Pandoc: md to docx
+## Pandoc：md to docx
 
 ```
 pandoc -o o.docx -f markdown -t docx i.md
 ```
 
 
-## Path
-
-```
-export PATH="$PATH:/...
-```
-
-
-## Python: MongoDB
+## Python：MongoDB
  
 ```
 from pymongo import MongoClient
@@ -1527,7 +1451,7 @@ MongoClient()[...][...].find_one({'...':{'$regex': '^%s' %context }})['...']
 ```
 
 
-## Python: PIL
+## Python：PIL
 
 ```
 $ pip install Pillow
@@ -1557,7 +1481,15 @@ out=img.resize((128,128))#resize成128*128像素大小
 ```
 
 
-## Python: Pysqlcipher3
+## Python：pip3 镜像源
+
+```
+pip3 config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+sudo python3 -m pip3 install --upgrade pip3
+```
+
+
+## Python：pysqlcipher3
 
 ```
 pacman -S sqlcipher
@@ -1565,30 +1497,7 @@ pip3 install pysqlcipher3
 ```
 
 
-## Python: VSCode: support cv2
-
-```
-ctrl+shift+p
-
-"python.linting.pylintArgs": ["--generate-members"]
-```
-
-
-## Python: pip
-
-```
-pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
-```
-
-
-## Python: pip: fix
-
-```
-sudo python3 -m pip install --upgrade pip
-```
-
-
-## Python: set proxy
+## Python：set proxy
 
 ```
 import os
@@ -1604,7 +1513,7 @@ os.environ['HTTPS_PROXY'] = proxy
 ```
 
 
-## RPI: Manjaro: vnc
+## RPI：Manjaro：vnc
 
 ```
 sudo pacman -S tigervnc
@@ -1685,7 +1594,7 @@ eg: \b\S+
 ```
 
 
-## Rust: Cargo
+## Rust：Cargo
 
 ```
 vim ~/.cargo/config
@@ -1697,7 +1606,7 @@ registry = "git://mirrors.ustc.edu.cn/crates.io-index"
 ```
 
 
-## Rust: Cargo: Error
+## Rust：Cargo：Error
 
 ```
 [35] SSL connect error (schannel: next InitializeSecurityContext failed: Unknown error (0x80092013) - The revocation function was unable to check revocation because the revocation server was offline.)
@@ -1708,7 +1617,7 @@ set CARGO_HTTP_CHECK_REVOKE=false
 ```
 
 
-## Rust: Cargo: cargo-edit
+## Rust：Cargo：cargo-edit
 
 ```
 cargo install cargo-edit
@@ -1719,7 +1628,7 @@ cargo upgrade
 ```
 
 
-## Rust: Rustup
+## Rust：Rustup
 
 ```
 // Windows
@@ -1729,14 +1638,14 @@ export RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustup
 ```
 
 
-## Steam: Proton: Online
+## Steam：Proton：Online
 
 ```
 sudo ln -rsf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 ```
 
 
-## Steam: VAC
+## Steam：VAC
 
 - 关闭Steam
 
@@ -1752,20 +1661,7 @@ bcdedit.exe /set {current} nx OptIn
 - 重启电脑
 
 
-## VMware 16
-
-Unlocker: 
-
-<https://github.com/paolo-projects/unlocker/releases>
-
-VMware Workstation Pro 16 许可证密钥，批量永久激活: 
-
-	ZF3R0-FHED2-M80TY-8QYGC-NPKYF
-	YF390-0HF8P-M81RQ-2DXQE-M2UT6
-	ZF71R-DMX85-08DQY-8YMNC-PPHV8
-
-
-## VSCode: 关闭侧边栏
+## VSCode：关闭侧边栏
 
 ```
 "editor.folding":false,
@@ -1779,7 +1675,7 @@ VMware Workstation Pro 16 许可证密钥，批量永久激活:
 <https://support.microsoft.com/zh-cn/help/2977003/the-latest-supported-visual-c-downloads>
 
 
-## Waifu2x: 图像放大
+## Waifu2x：图像放大
 
 <https://github.com/AaronFeng753/Waifu2x-Extension-GUI>
 
@@ -1791,13 +1687,13 @@ screen wget -r https://mirrors.sirung.com/source/fuchsia/ -c -np -T 5 -t 0
 ```
 
 
-## Windows: APFS
+## Windows：APFS
 
 <https://www.diskinternals.com/thanks/?utm_source=exefile&utm_medium=linux_reader&utm_campaign=install&dd=https%3A%2F%2Feu.diskinternals.com%2Fdownload%2FLinux_Reader.exe
 >
 
 
-## Windows: Microsoft Visual C++ Build Tools下载
+## Windows：Microsoft Visual C++ Build Tools下载
 
 解决Visual C++ 14.0 is required问题  
 下载:   
@@ -1807,14 +1703,14 @@ screen wget -r https://mirrors.sirung.com/source/fuchsia/ -c -np -T 5 -t 0
 <https://devblogs.microsoft.com/python/unable-to-find-vcvarsall-bat/>
 
 
-## Windows: Onedrive在文件资源管理器关闭侧栏
+## Windows：Onedrive在文件资源管理器关闭侧栏
 
 ```
 regedit:: 计算机\HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6} :: System.IsPinnedToNameSpaceTree => 0
 ```
 
 
-## Windows: Samba提示密码不正确
+## Windows：Samba提示密码不正确
 
 - secpol.msc -> “本地策略” –> “安全选项” -> 网络安全:LAN管理器身份验证级别，随便设置一个，确定
 
@@ -1823,7 +1719,7 @@ regedit:: 计算机\HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE
 - 重新连接
 
 
-## Windows: host
+## Windows：host
 
 <https://www.ipaddress.com/>
 
@@ -1832,14 +1728,14 @@ ipconfig /flushdns
 ```
 
 
-## Windows: powercfg 卓越性能
+## Windows：powercfg 卓越性能
 
 ```
 powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
 ```
 
 
-## Windows: pppoe reconnect
+## Windows：pppoe reconnect
 
 - 1.bat :
 
@@ -1865,7 +1761,7 @@ v.run "C:\Users\Shine\runtime\1.bat /start", 0
 计算机\HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Run
 
 
-## Windows: 自动同步时间
+## Windows：自动同步时间
 
 管理员状态在CMD: 
 
@@ -1878,7 +1774,7 @@ v.run "C:\Users\Shine\runtime\1.bat /start", 0
 	w32tm /resync
 
 
-## Youtube: youtube-dl
+## Youtube：youtube-dl
 
 ```
 with installed: ffmpeg, aria2c, python
@@ -1889,7 +1785,227 @@ youtube-dl -x --audio-quality 0 --audio-format m4a --external-downloader aria2c 
 ```
 
 
-## ssh: without password
+## ffmpeg：compress
+
+```
+import os
+
+for i in os.listdir():
+    os.system('ffmpeg -y -i "%s" -vcodec h264 -acodec aac  "/Users/shine/Desktop/%s"' %(i, i))
+```
+
+
+## ffmpeg：cut
+
+```
+ffmpeg -ss 00:01:00 -i ...mp4 -o 00:02:00 -c copy o.mp4
+```
+
+
+## ffmpeg：flac:m4a
+
+```
+ffmpeg -i ... -c:a alac -c:v copy ...
+```
+
+```
+#!/bin/zsh
+
+DIRECTORY=$1
+
+for filename in "$DIRECTORY"/*.flac
+do
+  ffmpeg -i "$filename" -c:a alac -c:v copy "${filename%.*}.m4a"
+done
+```
+
+
+## ffmpeg：mp4 -> aac
+
+```
+import os
+import shlex
+
+def extract_audio(folder_path):
+    # 获取文件夹中所有的视频文件
+    videos = [os.path.join(folder_path, f) for f in os.listdir(folder_path) if f.endswith(('.mp4', '.mkv', '.avi', '.mov', '.flv'))]
+    
+    # 遍历每个视频文件并提取音频
+    for video in videos:
+        # 使用 ffmpeg 提取音频
+        output_file = os.path.splitext(video)[0] + '.aac'
+        os.system(f"ffmpeg -i {shlex.quote(video)} -vn -acodec copy {output_file}")
+        
+    print('音频提取完成！')
+
+if __name__ == '__main__':
+    folder_path = input('请输入文件夹路径：')
+    extract_audio(folder_path)
+```
+
+
+## ffmpeg：下载m3u8
+
+```
+ffmpeg -i https...m3u8 -c copy -bsf:a aac_adtstoasc o.mp4
+```
+
+
+## ffmpeg：抽帧
+
+```
+ffmpeg -i file.mpg -r 1/1 $filename%03d.bmp
+```
+
+
+## macOS：Brew
+
+<https://mirrors.tuna.tsinghua.edu.cn/help/homebrew/>
+
+
+## macOS：Console：wifi
+
+```
+networksetup -listallhardwareports
+networksetup -setairportnetwork en... ... ...
+```
+
+
+## macOS：Fish
+
+
+```zsh
+echo (which fish) | sudo tee -a /etc/shells
+chsh -s (which fish)
+```
+
+
+## macOS：Fish：网络代理
+
+`vim ~/.config/fish/config.fish`
+
+```fish
+# proxy.fish
+function proxy
+    set -gx https_proxy http://127.0.0.1:7890
+    set -gx http_proxy http://127.0.0.1:7890
+    set -gx all_proxy socks5://127.0.0.1:7890
+    echo "Proxy enabled"
+end
+
+# proxy_off.fish
+function proxy_off
+    set -e https_proxy; set -e http_proxy; set -e all_proxy
+    echo "Proxy disabled"
+end
+```
+
+
+## macOS：Gemini-cli
+```fish
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+brew install node@24
+fish_add_path /opt/homebrew/opt/node@24/bin
+npm config set registry https://registry.npmmirror.com -g
+npm install -g @google/gemini-cli
+```
+
+
+## macOS：avoid sleep
+
+```
+su
+
+pmset -a sleep 0; pmset -a hibernatemode 0; pmset -a disablesleep 1; pmset -a displaysleep 0; pmset -a autopoweroffdelay 0; pmset -a autopoweroff 0
+
+pmset -g
+```
+
+
+## macOS：zprofile
+
+```
+vim ~/.zprofile
+
+alias p='python3'
+alias v='vim'
+alias l='ls'
+alias r='rm -rf'
+alias rm='rm -rf'
+alias gc='git clone'
+alias gp='git pull'
+alias sl='screen -ls'
+alias ss='screen -S'
+alias s='screen -x'
+alias vv='vim ~/.zprofile'
+alias i='brew install'
+alias ir='brew uninstall'
+alias is='brew search'
+alias sshh='ssh '
+
+```
+
+
+## macOS：修复应用“已损坏”
+
+```fish
+alias fix="xattr -d com.apple.quarantine"
+```
+
+
+## macOS：免密 Sudo 核心指令
+
+```zsh
+# 为当前用户创建免密 sudo 配置文件 (以用户 shine 为例)
+echo "shine ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/shine
+sudo chmod 0440 /etc/sudoers.d/shine
+```
+
+
+## macOS：删除开机界面上的其他用户登陆选项
+
+执行如下命令后重启：
+
+```
+sudo defaults write /Library/Preferences/com.apple.loginwindow SHOWOTHERUSERS_MANAGED -bool FALSE
+```
+
+
+## macOS：挂载NTFS 
+
+```zsh
+python3 -m pip install --upgrade pip
+pip3 install ezntfs
+brew tap gromgit/homebrew-fuse
+brew install --cask macfuse
+brew install ntfs-3g-mac
+```
+
+手动安装 <https://github.com/tuxera/ntfs-3g/releases>，从关机状态长按电源键进入恢复模式，允许扩展。
+
+需挂载时：
+
+```zsh
+/Users/shine/Library/Python/3.9/bin/ezntfs all
+```
+
+
+## macOS：移除应用隔离属性
+
+对于从互联网下载的应用，macOS 会添加隔离属性（quarantine attribute）。如果应用无法打开，可以尝试移除该属性：
+
+```
+xattr -d com.apple.quarantine ...
+```
+
+如果需要递归移除整个应用包内的隔离属性：
+
+```
+xattr -rd com.apple.quarantine ...
+```
+
+
+## ssh：without password
 
 - client
 
@@ -1915,12 +2031,12 @@ rm ~/id_rsa.pub
 纯 API 方式切换华为路由器 TC7001 的中继 WiFi，无需浏览器。
 
 
-## 在线工具: 解压
+## 在线工具：解压
 
 <https://extract.me/>
 
 
-## 大学习: 跳过视频
+## 大学习：跳过视频
 
 执行两遍：
 
@@ -1929,7 +2045,7 @@ player.play({vid:'k3326hehdb0'})
 ```
 
 
-## 抓取: NeteaseMusic: title
+## 抓取：NeteaseMusic：title
 
 在控制台中键入
 
@@ -1955,7 +2071,7 @@ document.execCommand('copy');
 ```
 
 
-## 抓取: betterprogramming.pub : Markdown
+## 抓取：betterprogramming.pub ：Markdown
 
 <https://betterprogramming.pub>
 
@@ -2046,7 +2162,7 @@ console.save(v, '1.md')
 ```
 
 
-## 抓取: cnki yearbook
+## 抓取：cnki yearbook
 
 <https://data.cnki.net/area/yearbook/Single/N2022010155?z=D09>
 
@@ -2147,7 +2263,7 @@ for i in os.listdir("a"):
 ```
 
 
-## 抓取: 中科院分区表
+## 抓取：中科院分区表
 
 - 仍然存在延时不够未能保存当前页面数据的bug
 
